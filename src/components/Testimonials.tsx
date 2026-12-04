@@ -72,18 +72,11 @@ export function Testimonials() {
       className="border-t border-white/5 bg-brand-section-alt py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeader
-            eyebrow={TESTIMONIALS_HEADER.eyebrow}
-            heading={TESTIMONIALS_HEADER.heading}
-            headingId="testimonials-heading"
-          />
-
-          <p className="font-mono text-[11px] uppercase tracking-wider text-brand-muted">
-            Placeholder cards — editable in{" "}
-            <code className="text-brand-accent">src/data/testimonials.ts</code>
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow={TESTIMONIALS_HEADER.eyebrow}
+          heading={TESTIMONIALS_HEADER.heading}
+          headingId="testimonials-heading"
+        />
 
         {/* Carousel Region */}
         <div
@@ -106,8 +99,12 @@ export function Testimonials() {
               </button>
             </MagneticButton>
 
-            {/* 3-Card Grid on Desktop, 2 on Tablet, 1 on Mobile */}
-            <div className="grid flex-1 grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {/* Responsive Grid: 2 Columns when 2 items, 3 Columns when 3+ items */}
+            <div
+              className={`grid flex-1 grid-cols-1 gap-5 ${
+                total >= 3 ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"
+              }`}
+            >
               {orderedItems.map((item, idx) => (
                 <motion.article
                   key={`${item.id}-${startIndex}`}

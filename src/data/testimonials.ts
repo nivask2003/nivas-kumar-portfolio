@@ -16,34 +16,23 @@ export const TESTIMONIALS_HEADER = {
   heading: "What Clients Say",
 };
 
-// TODO: Replace these 3 placeholder entries with verified client testimonials,
-// real client names/roles, and set isPlaceholder to false on each item.
 export const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: "placeholder-1",
-    isPlaceholder: true,
+    id: "rg-holidays",
+    isPlaceholder: false,
     quote:
-      "Add real client testimonial here. Highlight project delivery, WordPress craft, communication, and measurable site speed results.",
-    authorLabel: "Placeholder Client 01",
-    roleLabel: "Role / Company (Pending)",
-    rating: null,
+      "Your UI design was good and the color selection looked clean, giving our tour and travel agency website a fresh, inviting look.",
+    authorLabel: "RG Holidays",
+    roleLabel: "Tour & Travel Agency",
+    rating: 4,
   },
   {
-    id: "placeholder-2",
-    isPlaceholder: true,
+    id: "railway-school-madurai",
+    isPlaceholder: false,
     quote:
-      "Add real client testimonial here. Feature feedback from an agency lead, school administrator, or eCommerce store owner.",
-    authorLabel: "Placeholder Client 02",
-    roleLabel: "Role / Company (Pending)",
-    rating: null,
-  },
-  {
-    id: "placeholder-3",
-    isPlaceholder: true,
-    quote:
-      "Add real client testimonial here. Share real outcomes around Elementor Pro design fidelity, SEO, or Core Web Vitals.",
-    authorLabel: "Placeholder Client 03",
-    roleLabel: "Role / Company (Pending)",
-    rating: null,
+      "Your UI design was good and the color theme looked clean, giving our school website an organized, modern, and welcoming layout.",
+    authorLabel: "Railway School Madurai",
+    roleLabel: "Educational Institution",
+    rating: 4,
   },
 ];

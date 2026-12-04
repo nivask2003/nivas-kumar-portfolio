@@ -58,10 +58,10 @@ export function SectionHeader({
           {eyebrow}
         </p>
       </div>
-      <div className="overflow-hidden">
+      <div className="overflow-hidden pb-1.5">
         <h2
           id={headingId}
-          className="reveal-text-line mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+          className="reveal-text-line mt-2 font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl"
         >
           {heading}
         </h2>
