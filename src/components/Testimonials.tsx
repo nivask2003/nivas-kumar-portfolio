@@ -150,6 +150,7 @@ export function Testimonials() {
                   <div className="mt-6 border-t border-white/10 pt-4">
                     {/* Star Row with Spring Entrance */}
                     <div
+                      role="img"
                       className="flex items-center gap-1"
                       aria-label={
                         item.rating

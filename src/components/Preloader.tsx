@@ -49,13 +49,13 @@ export function Preloader() {
         : Promise.resolve();
 
     const minBrandBeat = new Promise<void>((resolve) => {
-      minBeatTimer = window.setTimeout(resolve, 650);
+      minBeatTimer = window.setTimeout(resolve, 360);
     });
 
     Promise.all([pageReady, fontsReady, minBrandBeat]).then(triggerExit);
 
     // Hard safety cap so slow external resources never stall the page
-    safetyTimer = window.setTimeout(triggerExit, 1500);
+    safetyTimer = window.setTimeout(triggerExit, 1100);
 
     return () => {
       cancelled = true;
@@ -89,7 +89,7 @@ export function Preloader() {
             initial={{ y: "0%" }}
             exit={{
               y: "-100%",
-              transition: { duration: 0.6, ease: CURTAIN_EASE },
+              transition: { duration: 0.45, ease: CURTAIN_EASE },
             }}
             className="absolute inset-x-0 top-0 h-1/2 border-b border-white/[0.06] bg-brand-bg hero-grid-pattern"
           />
@@ -99,7 +99,7 @@ export function Preloader() {
             initial={{ y: "0%" }}
             exit={{
               y: "100%",
-              transition: { duration: 0.6, ease: CURTAIN_EASE },
+              transition: { duration: 0.45, ease: CURTAIN_EASE },
             }}
             className="absolute inset-x-0 bottom-0 h-1/2 border-t border-white/[0.06] bg-brand-bg hero-grid-pattern"
           />

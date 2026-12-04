@@ -156,9 +156,8 @@ export function Hero() {
 
           {/* Right Column: Parallax Diamond Frame + Portrait + Floating Code Card + Availability Badge */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             className="relative flex min-w-0 flex-col items-center justify-center lg:col-span-6"
           >
             <div className="relative flex w-full max-w-[590px] flex-col items-center justify-center py-4 sm:py-6 lg:-ml-4 lg:items-start">
@@ -213,6 +212,7 @@ export function Hero() {
                       alt={SITE_CONFIG.photoAlt}
                       fill
                       priority
+                      fetchPriority="high"
                       sizes="(max-width: 640px) 310px, (max-width: 1024px) 400px, 460px"
                       className="object-contain object-bottom drop-shadow-[0_14px_32px_rgba(0,0,0,0.75)]"
                     />
