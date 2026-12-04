@@ -14,7 +14,7 @@ export interface ProjectItem {
 }
 
 export const PROJECTS_HEADER = {
-  eyebrow: "Selected Work",
+  eyebrow: "Website Development Projects",
   heading: "Featured Projects",
   viewAllLabel: "View All Projects",
   showLessLabel: "Show Featured Only",

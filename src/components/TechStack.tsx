@@ -97,10 +97,14 @@ export function TechStack() {
           headingId="skills-heading"
         />
 
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-brand-text-secondary">
+          {SKILLS_HEADER.subtitle}
+        </p>
+
         {/* Primary 10-Tile Brand Icon Row */}
         <ul
           ref={listRef}
-          className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-5 lg:grid-cols-10"
+          className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-5 lg:grid-cols-10"
         >
           {TECH_STACK.map((tech) => {
             const Icon = TECH_ICON_MAP[tech.iconKey];

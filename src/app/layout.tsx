@@ -22,6 +22,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const canonicalUrl = `${SITE_CONFIG.siteUrl}/`;
+const seoTitle = "Nivas Kumar | WordPress & Web Developer in Madurai";
+const seoDescription =
+  "I'm Nivas Kumar, a Web and WordPress Developer in Madurai, creating responsive websites, eCommerce solutions and modern web experiences.";
 
 export const viewport: Viewport = {
   themeColor: "#07080C",
@@ -35,20 +38,22 @@ export const metadata: Metadata = {
     canonical: canonicalUrl,
   },
   title: {
-    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.title}`,
+    default: seoTitle,
     template: `%s | ${SITE_CONFIG.name}`,
   },
-  description:
-    "Nivas Kumar S — WordPress & Front-End Developer in Madurai with 2+ years' experience building fast, SEO-ready Elementor Pro & WooCommerce websites.",
+  description: seoDescription,
   keywords: [
-    "Nivas Kumar S",
-    "WordPress Developer",
-    "Front-End Developer",
-    "Elementor Pro",
-    "WooCommerce Developer",
-    "Core Web Vitals Optimization",
-    "Madurai Web Developer",
-    "Freelance WordPress Developer",
+    "Nivas Kumar Web Developer",
+    "WordPress Developer in Madurai",
+    "Freelance Web Developer in Madurai",
+    "Website Developer in Tamil Nadu",
+    "Full Stack Web Developer",
+    "React.js Developer",
+    "UI/UX Designer in Madurai",
+    "Professional Website Developer",
+    "E-commerce Website Developer",
+    "WordPress Website Designer",
+    "Nivas Kumar Portfolio",
   ],
   authors: [{ name: SITE_CONFIG.name, url: canonicalUrl }],
   creator: SITE_CONFIG.name,
@@ -56,24 +61,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: canonicalUrl,
-    siteName: `${SITE_CONFIG.name} Portfolio`,
-    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.title}`,
-    description:
-      "Building fast, bold, and responsive WordPress & WooCommerce websites with pixel-perfect design and strong Core Web Vitals.",
+    siteName: "Nivas Kumar Portfolio",
+    title: seoTitle,
+    description: seoDescription,
     images: [
       {
         url: "/images/nivas.webp",
         width: 1024,
         height: 1024,
-        alt: SITE_CONFIG.aboutPhotoAlt,
+        alt: SITE_CONFIG.photoAlt,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.title}`,
-    description:
-      "Building fast, bold, and responsive WordPress & WooCommerce websites with pixel-perfect design.",
+    title: seoTitle,
+    description: seoDescription,
     images: ["/images/nivas.webp"],
   },
   robots: {
@@ -104,7 +107,8 @@ export default function RootLayout({
         "@type": "Person",
         "@id": `${canonicalUrl}#person`,
         name: SITE_CONFIG.name,
-        jobTitle: SITE_CONFIG.title,
+        alternateName: "Nivas Kumar",
+        jobTitle: "Web Developer & WordPress Developer",
         description: ABOUT_CONTENT.summary,
         url: canonicalUrl,
         image: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.photoPath}`,
@@ -136,8 +140,10 @@ export default function RootLayout({
           "JavaScript",
           "PHP",
           "MySQL",
-          "React",
+          "React.js",
           "Bootstrap 5",
+          "Responsive Web Design",
+          "UI/UX Design",
           "Core Web Vitals",
           "Technical SEO",
         ],
@@ -145,12 +151,45 @@ export default function RootLayout({
       {
         "@type": "WebSite",
         "@id": `${canonicalUrl}#website`,
-        name: `${SITE_CONFIG.name} — ${SITE_CONFIG.title}`,
+        name: "Nivas Kumar Portfolio",
         url: canonicalUrl,
         inLanguage: "en",
         publisher: {
           "@id": `${canonicalUrl}#person`,
         },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${canonicalUrl}#profilepage`,
+        url: canonicalUrl,
+        name: seoTitle,
+        description: seoDescription,
+        inLanguage: "en",
+        isPartOf: {
+          "@id": `${canonicalUrl}#website`,
+        },
+        mainEntity: {
+          "@id": `${canonicalUrl}#person`,
+        },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.heroPhotoPath}`,
+        },
+        breadcrumb: {
+          "@id": `${canonicalUrl}#breadcrumb`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: canonicalUrl,
+          },
+        ],
       },
     ],
   };

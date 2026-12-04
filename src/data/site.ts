@@ -37,9 +37,9 @@ export const SITE_CONFIG = {
   // TODO: Replace /public/images/nivas-hero.webp (transparent hero cutout) or /public/images/nivas.webp anytime.
   heroPhotoPath: "/images/nivas-hero.webp",
   photoPath: "/images/nivas.webp",
-  photoAlt: "Nivas Kumar S — WordPress and Front-End Developer portrait",
+  photoAlt: "Nivas Kumar - WordPress and Web Developer",
   aboutPhotoAlt:
-    "Nivas Kumar S — WordPress Developer portrait with 2+ years of agency experience",
+    "Nivas Kumar - WordPress and Web Developer portrait with 2+ years of agency experience",
   signaturePath: "/images/signature.webp",
   signatureAlt: "Handwritten signature of Nivas Kumar S",
   footerTagline:
@@ -58,10 +58,10 @@ export const NAV_LINKS: NavLinkItem[] = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: "WordPress & Front-End Developer",
+  eyebrow: "WordPress & Web Developer in Madurai",
   headlineLines: ["I BUILD", "FAST. BOLD.", "RESPONSIVE."] as const,
   intro:
-    "I craft high-converting, responsive WordPress websites and eCommerce stores with pixel-perfect design, fast load times, and clean code.",
+    "I'm Nivas Kumar, a Web Developer and WordPress Developer in Madurai building fast, responsive websites and eCommerce experiences with clean code.",
   primaryCta: {
     label: "View My Work",
     href: "#projects",
@@ -92,7 +92,7 @@ export const ABOUT_CONTENT = {
   badgeLabel: "Years of Experience",
   heading: "Turning Designs Into High-Converting Websites",
   summary:
-    "Results-driven WordPress & website developer with 2+ years of agency experience building responsive sites with WordPress, Elementor Pro and WooCommerce. I convert designs into pixel-perfect layouts, optimize Core Web Vitals and PageSpeed, configure eCommerce stores, and set up tracking with Google Analytics, GTM and Meta Pixel. I manage projects end to end, from domain and hosting setup to launch and maintenance.",
+    "Results-driven Web Developer in Madurai, Tamil Nadu with 2+ years of agency experience building responsive websites with WordPress, Elementor Pro and WooCommerce. I convert designs into pixel-perfect layouts, optimize Core Web Vitals and PageSpeed, configure eCommerce stores, and set up tracking with Google Analytics, GTM and Meta Pixel. I manage projects end to end, from domain and hosting setup to launch and maintenance.",
   checklist: [
     "Pixel-Perfect Design Implementation",
     "Fully Responsive",

@@ -415,7 +415,7 @@ export function Contact() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="Contact"
+          eyebrow="Freelance Web Developer in Madurai"
           heading="Let's Build Something Amazing"
           headingId="contact-heading"
         />

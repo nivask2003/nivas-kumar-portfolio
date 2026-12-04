@@ -22,6 +22,8 @@ export interface ToolChip {
 export const SKILLS_HEADER = {
   eyebrow: "Tech Stack",
   heading: "Technologies I Work With",
+  subtitle:
+    "Core stack for my work as a WordPress Developer, JavaScript Developer, React.js Developer, and Full Stack Web Developer.",
 };
 
 export const TECH_STACK: TechItem[] = [
