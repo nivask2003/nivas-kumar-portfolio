@@ -1,0 +1,587 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  Loader2,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from "lucide-react";
+import { SITE_CONFIG } from "@/data/site";
+import { gsap, slideInLeft, slideInRight } from "@/lib/animations";
+import { MagneticButton } from "./MagneticButton";
+import { SectionHeader } from "./SectionHeader";
+
+interface FormFields {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  botcheck: string;
+}
+
+type FieldErrors = Partial<Record<keyof Omit<FormFields, "botcheck">, string>>;
+
+function DottedGlobe() {
+  const shouldReduceMotion = useReducedMotion();
+
+  // Deterministic latitude/longitude dots for a crisp wireframe dotted globe
+  const dots: Array<{ cx: number; cy: number; r: number; opacity: number }> = [];
+  const latCount = 11;
+  for (let i = 1; i < latCount; i++) {
+    const phi = (i / latCount) * Math.PI;
+    const y = 120 - Math.cos(phi) * 95;
+    const ringRadius = Math.sin(phi) * 95;
+    const lonCount = Math.max(8, Math.round(ringRadius / 6.2));
+    for (let j = 0; j < lonCount; j++) {
+      const theta = (j / lonCount) * Math.PI * 2;
+      const x = 120 + Math.sin(theta) * ringRadius;
+      const depth = Math.cos(theta);
+      if (depth > -0.35) {
+        dots.push({
+          cx: Number(x.toFixed(1)),
+          cy: Number(y.toFixed(1)),
+          r: depth > 0.35 ? 1.55 : 1.05,
+          opacity: depth > 0.35 ? 0.72 : 0.25,
+        });
+      }
+    }
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="relative mx-auto hidden h-[260px] w-[260px] items-center justify-center lg:flex"
+    >
+      {/* Breathing orange flare matching PORTFOIL.jpeg */}
+      <motion.div
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : { scale: [1, 1.18, 1], opacity: [0.65, 1, 0.65] }
+        }
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute left-5 top-4 h-24 w-24 rounded-full bg-brand-accent/35 blur-2xl"
+      />
+      <motion.svg
+        viewBox="0 0 240 240"
+        className="h-full w-full"
+        animate={shouldReduceMotion ? undefined : { rotate: 360 }}
+        transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+      >
+        <defs>
+          <radialGradient id="globeGlow" cx="32%" cy="28%" r="65%">
+            <stop offset="0%" stopColor="#FF6B1A" stopOpacity="0.95" />
+            <stop offset="45%" stopColor="#D94E0B" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#FF6B1A" stopOpacity="0.12" />
+          </radialGradient>
+        </defs>
+        <circle
+          cx="120"
+          cy="120"
+          r="96"
+          fill="none"
+          stroke="url(#globeGlow)"
+          strokeWidth="1"
+          strokeDasharray="3 4"
+        />
+        {dots.map((dot, index) => (
+          <circle
+            key={index}
+            cx={dot.cx}
+            cy={dot.cy}
+            r={dot.r}
+            fill={dot.cx < 115 && dot.cy < 110 ? "#FF6B1A" : "#D4A373"}
+            opacity={dot.opacity}
+          />
+        ))}
+        {/* Highlighted Star Flare on Upper-Left Meridian */}
+        <circle cx="72" cy="64" r="4" fill="#FF6B1A" />
+        <circle cx="72" cy="64" r="10" fill="#FF6B1A" opacity="0.25" />
+      </motion.svg>
+    </div>
+  );
+}
+
+export function Contact() {
+  const [fields, setFields] = useState<FormFields>({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    botcheck: "",
+  });
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "fallback" | "error"
+  >("idle");
+  const [statusMessage, setStatusMessage] = useState("");
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+  const infoListRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!infoListRef.current) return;
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const items = infoListRef.current?.querySelectorAll(".contact-info-row");
+      if (!items || items.length === 0) return;
+
+      gsap.fromTo(
+        items,
+        { opacity: 0, x: -24 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: infoListRef.current,
+            start: "top 86%",
+            once: true,
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  const validate = (): FieldErrors => {
+    const next: FieldErrors = {};
+    if (fields.name.trim().length < 2) {
+      next.name = "Please enter your name (at least 2 characters).";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
+      next.email = "Please enter a valid email address.";
+    }
+    if (fields.subject.trim().length < 3) {
+      next.subject = "Please enter a brief subject.";
+    }
+    if (fields.message.trim().length < 10) {
+      next.message = "Please enter a message of at least 10 characters.";
+    }
+    return next;
+  };
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus("idle");
+    setStatusMessage("");
+
+    // Honeypot check: silently succeed if automated bot fills hidden field
+    if (fields.botcheck.trim() !== "") {
+      setStatus("success");
+      setStatusMessage("Thank you! Your message has been received.");
+      return;
+    }
+
+    const validationErrors = validate();
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) {
+      setTimeout(() => {
+        errorSummaryRef.current?.focus();
+      }, 0);
+      return;
+    }
+
+    const formKey = process.env.NEXT_PUBLIC_FORM_KEY?.trim();
+    const provider = process.env.NEXT_PUBLIC_FORM_PROVIDER?.trim() || "web3forms";
+
+    if (!formKey) {
+      const mailtoUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
+        `[Portfolio] ${fields.subject.trim()}`
+      )}&body=${encodeURIComponent(
+        `Name: ${fields.name.trim()}\nEmail: ${fields.email.trim()}\n\n${fields.message.trim()}`
+      )}`;
+      window.location.href = mailtoUrl;
+      setStatus("fallback");
+      setStatusMessage(
+        `Opening your email client to message ${SITE_CONFIG.email}. (Tip: Set NEXT_PUBLIC_FORM_KEY to submit directly without leaving the page.)`
+      );
+      return;
+    }
+
+    setStatus("submitting");
+    try {
+      let response: Response;
+      if (provider === "formspree") {
+        response = await fetch(`https://formspree.io/f/${formKey}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: fields.name.trim(),
+            email: fields.email.trim(),
+            subject: fields.subject.trim(),
+            message: fields.message.trim(),
+          }),
+        });
+      } else {
+        response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: formKey,
+            name: fields.name.trim(),
+            email: fields.email.trim(),
+            subject: fields.subject.trim(),
+            message: fields.message.trim(),
+            botcheck: false,
+          }),
+        });
+      }
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      setStatus("success");
+      setStatusMessage(
+        "Thanks for reaching out! Your message has been sent and I will reply shortly."
+      );
+      setFields({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+        botcheck: "",
+      });
+    } catch {
+      setStatus("error");
+      setStatusMessage(
+        `Something went wrong sending your message. Please email me directly at ${SITE_CONFIG.email}.`
+      );
+    }
+  };
+
+  const errorEntries = Object.entries(errors) as Array<
+    [keyof FieldErrors, string]
+  >;
+
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="border-t border-white/5 bg-brand-section py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          eyebrow="Contact"
+          heading="Let's Build Something Amazing"
+          headingId="contact-heading"
+        />
+
+        <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
+          {/* Left Column: Contact Info List */}
+          <div ref={infoListRef} className="space-y-5 lg:col-span-4">
+            <div className="contact-info-row flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-border-accent bg-brand-surface text-brand-accent">
+                <Mail className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
+                  Email
+                </p>
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="mt-0.5 block text-sm font-medium text-white transition-colors hover:text-brand-accent"
+                >
+                  {SITE_CONFIG.email}
+                </a>
+              </div>
+            </div>
+
+            <div className="contact-info-row flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-border-accent bg-brand-surface text-brand-accent">
+                <Phone className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
+                  Phone
+                </p>
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="mt-0.5 block text-sm font-medium text-white transition-colors hover:text-brand-accent"
+                >
+                  {SITE_CONFIG.phone}
+                </a>
+              </div>
+            </div>
+
+            <div className="contact-info-row flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-border-accent bg-brand-surface text-brand-accent">
+                <MapPin className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
+                  Location
+                </p>
+                <p className="mt-0.5 text-sm font-medium text-white">
+                  {SITE_CONFIG.location}
+                </p>
+              </div>
+            </div>
+
+            <div className="contact-info-row flex items-start gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-border-accent bg-brand-surface text-brand-accent">
+                <Clock className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-muted">
+                  Availability
+                </p>
+                <p className="mt-0.5 inline-flex items-center gap-2 text-sm font-medium text-white">
+                  <span>{SITE_CONFIG.availability}</span>
+                  <span
+                    aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-emerald-400"
+                  />
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Center Column: Validated Contact Form */}
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-60px" }}
+            variants={slideInLeft}
+            className="lg:col-span-5"
+          >
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="space-y-4 rounded-2xl border border-white/10 bg-brand-surface/50 p-5 sm:p-6"
+            >
+              {/* Accessible Error Summary on Failed Submit */}
+              {errorEntries.length > 0 && (
+                <div
+                  ref={errorSummaryRef}
+                  role="alert"
+                  tabIndex={-1}
+                  aria-labelledby="contact-error-summary"
+                  className="rounded-lg border border-red-500/40 bg-red-500/10 p-3.5 text-xs text-red-200"
+                >
+                  <p
+                    id="contact-error-summary"
+                    className="flex items-center gap-2 font-semibold text-red-300"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Please fix the following before sending:</span>
+                  </p>
+                  <ul className="mt-2 list-disc space-y-1 pl-5">
+                    {errorEntries.map(([field, msg]) => (
+                      <li key={field}>
+                        <a
+                          href={`#contact-${field}`}
+                          className="underline hover:text-white"
+                        >
+                          {msg}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Honeypot anti-spam field */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-botcheck">Leave this blank</label>
+                <input
+                  id="contact-botcheck"
+                  type="text"
+                  name="botcheck"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={fields.botcheck}
+                  onChange={(e) =>
+                    setFields((prev) => ({ ...prev, botcheck: e.target.value }))
+                  }
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-1.5 block text-xs font-medium text-brand-text-secondary"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    placeholder="Your Name"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "err-name" : undefined}
+                    value={fields.name}
+                    onChange={(e) =>
+                      setFields((prev) => ({ ...prev, name: e.target.value }))
+                    }
+                    className="min-h-[44px] w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-2.5 text-sm text-white placeholder:text-brand-muted/70 focus:border-brand-accent"
+                  />
+                  {errors.name && (
+                    <p id="err-name" className="mt-1 text-xs text-red-300">
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-1.5 block text-xs font-medium text-brand-text-secondary"
+                  >
+                    Your Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="Your Email"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "err-email" : undefined}
+                    value={fields.email}
+                    onChange={(e) =>
+                      setFields((prev) => ({ ...prev, email: e.target.value }))
+                    }
+                    className="min-h-[44px] w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-2.5 text-sm text-white placeholder:text-brand-muted/70 focus:border-brand-accent"
+                  />
+                  {errors.email && (
+                    <p id="err-email" className="mt-1 text-xs text-red-300">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-subject"
+                  className="mb-1.5 block text-xs font-medium text-brand-text-secondary"
+                >
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="Project Inquiry / Freelance Website"
+                  aria-invalid={Boolean(errors.subject)}
+                  aria-describedby={errors.subject ? "err-subject" : undefined}
+                  value={fields.subject}
+                  onChange={(e) =>
+                    setFields((prev) => ({ ...prev, subject: e.target.value }))
+                  }
+                  className="min-h-[44px] w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-2.5 text-sm text-white placeholder:text-brand-muted/70 focus:border-brand-accent"
+                />
+                {errors.subject && (
+                  <p id="err-subject" className="mt-1 text-xs text-red-300">
+                    {errors.subject}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="mb-1.5 block text-xs font-medium text-brand-text-secondary"
+                >
+                  Your Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  required
+                  placeholder="Tell me about your website, timeline, and goals..."
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "err-message" : undefined}
+                  value={fields.message}
+                  onChange={(e) =>
+                    setFields((prev) => ({ ...prev, message: e.target.value }))
+                  }
+                  className="w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-2.5 text-sm text-white placeholder:text-brand-muted/70 focus:border-brand-accent"
+                />
+                {errors.message && (
+                  <p id="err-message" className="mt-1 text-xs text-red-300">
+                    {errors.message}
+                  </p>
+                )}
+              </div>
+
+              <MagneticButton className="block w-full" strength={0.18}>
+                <button
+                  type="submit"
+                  disabled={status === "submitting"}
+                  className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-accent-btn px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-orange-glow transition-colors duration-200 hover:bg-brand-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {status === "submitting" ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <span>Sending Message...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Send Message</span>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+              </MagneticButton>
+
+              {status !== "idle" && statusMessage && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
+                    status === "error"
+                      ? "border-red-500/40 bg-red-500/10 text-red-200"
+                      : "border-emerald-500/35 bg-emerald-500/10 text-emerald-200"
+                  }`}
+                >
+                  {status === "error" ? (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  )}
+                  <span>{statusMessage}</span>
+                </div>
+              )}
+            </form>
+          </motion.div>
+
+          {/* Right Column: Glowing Dotted Wireframe Globe */}
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-60px" }}
+            variants={slideInRight}
+            className="flex items-center justify-center lg:col-span-3"
+          >
+            <DottedGlobe />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

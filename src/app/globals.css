@@ -1,0 +1,85 @@
+@import "lenis/dist/lenis.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-height: 76px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #07080c;
+  color: #fafafa;
+  overflow-x: hidden;
+}
+
+/* Signature orange top-right corner-cut accent seen on cards in reference */
+.corner-cut-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.corner-cut-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(225deg, #ff6b1a 0%, #ff6b1a 48%, transparent 50%);
+  pointer-events: none;
+  opacity: 0.92;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.corner-cut-card:hover::after {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* Diagonal orange hatch lines for Hero availability badge */
+.hatch-orange {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 107, 26, 0.72),
+    rgba(255, 107, 26, 0.72) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}
+
+/* Subtle dark hero grid backdrop */
+.hero-grid-pattern {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Accessible high-visibility focus ring */
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #ff6b1a;
+    outline-offset: 3px;
+  }
+}
