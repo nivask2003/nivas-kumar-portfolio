@@ -27,7 +27,7 @@ export const SITE_CONFIG = {
   name: "Nivas Kumar S",
   logoText: "NIVAS",
   title: "WordPress Developer & Front-End Developer",
-  siteUrl: "https://nivas-kumarportfolio.vercel.app",
+  siteUrl: "https://nivas-kumar-portfolio.vercel.app",
   email: "nivask457@gmail.com",
   phone: "+91 9244544591",
   phoneHref: "tel:+919244544591",
