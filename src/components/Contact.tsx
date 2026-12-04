@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import emailjs from "@emailjs/browser";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
@@ -191,10 +192,11 @@ export function Contact() {
       return;
     }
 
-    const formKey = process.env.NEXT_PUBLIC_FORM_KEY?.trim();
-    const provider = process.env.NEXT_PUBLIC_FORM_PROVIDER?.trim() || "web3forms";
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID?.trim();
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID?.trim();
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim();
 
-    if (!formKey) {
+    if (!serviceId || !templateId || !publicKey) {
       const mailtoUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
         `[Portfolio] ${fields.subject.trim()}`
       )}&body=${encodeURIComponent(
@@ -203,48 +205,36 @@ export function Contact() {
       window.location.href = mailtoUrl;
       setStatus("fallback");
       setStatusMessage(
-        `Opening your email client to message ${SITE_CONFIG.email}. (Tip: Set NEXT_PUBLIC_FORM_KEY to submit directly without leaving the page.)`
+        `Opening your email client to message ${SITE_CONFIG.email}. (Tip: Set NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY to send directly via EmailJS.)`
       );
       return;
     }
 
     setStatus("submitting");
     try {
-      let response: Response;
-      if (provider === "formspree") {
-        response = await fetch(`https://formspree.io/f/${formKey}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: fields.name.trim(),
-            email: fields.email.trim(),
-            subject: fields.subject.trim(),
-            message: fields.message.trim(),
-          }),
-        });
-      } else {
-        response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            access_key: formKey,
-            name: fields.name.trim(),
-            email: fields.email.trim(),
-            subject: fields.subject.trim(),
-            message: fields.message.trim(),
-            botcheck: false,
-          }),
-        });
-      }
+      const senderName = fields.name.trim();
+      const senderEmail = fields.email.trim();
+      const messageSubject = fields.subject.trim();
+      const messageBody = fields.message.trim();
 
-      if (!response.ok) {
-        throw new Error("Submission failed");
+      const response = await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: senderName,
+          from_email: senderEmail,
+          reply_to: senderEmail,
+          name: senderName,
+          email: senderEmail,
+          subject: messageSubject,
+          message: messageBody,
+          to_name: SITE_CONFIG.name,
+        },
+        { publicKey }
+      );
+
+      if (response.status !== 200) {
+        throw new Error("EmailJS submission failed");
       }
 
       setStatus("success");
