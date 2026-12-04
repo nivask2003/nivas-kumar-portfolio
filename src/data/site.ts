@@ -37,9 +37,11 @@ export const SITE_CONFIG = {
   // TODO: Replace /public/images/nivas-hero.webp (transparent hero cutout) or /public/images/nivas.webp anytime.
   heroPhotoPath: "/images/nivas-hero.webp",
   photoPath: "/images/nivas.webp",
-  photoAlt: "Nivas Kumar S — WordPress Developer & Front-End Developer",
+  photoAlt: "Nivas Kumar S — WordPress and Front-End Developer portrait",
+  aboutPhotoAlt:
+    "Nivas Kumar S — WordPress Developer portrait with 2+ years of agency experience",
   signaturePath: "/images/signature.webp",
-  signatureAlt: "Nivas Kumar S signature",
+  signatureAlt: "Handwritten signature of Nivas Kumar S",
   footerTagline:
     "Crafting fast, bold and beautiful websites that make an impact.",
 } as const;
@@ -144,21 +146,21 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     name: "GitHub",
     href: "#",
-    ariaLabel: "GitHub profile (update URL in src/data/site.ts)",
+    ariaLabel: "Nivas Kumar S on GitHub",
   },
   {
     name: "LinkedIn",
     href: "#",
-    ariaLabel: "LinkedIn profile (update URL in src/data/site.ts)",
+    ariaLabel: "Nivas Kumar S on LinkedIn",
   },
   {
     name: "Twitter",
     href: "#",
-    ariaLabel: "Twitter / X profile (update URL in src/data/site.ts)",
+    ariaLabel: "Nivas Kumar S on X (Twitter)",
   },
   {
     name: "Instagram",
     href: "#",
-    ariaLabel: "Instagram profile (update URL in src/data/site.ts)",
+    ariaLabel: "Nivas Kumar S on Instagram",
   },
 ];

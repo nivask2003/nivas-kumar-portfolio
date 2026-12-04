@@ -31,9 +31,9 @@ export function Footer() {
 
           {/* Quick Links (2 columns matching reference) */}
           <div className="md:col-span-4">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-white">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-white">
               Quick Links
-            </h3>
+            </h2>
             <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 text-xs">
               <ul className="space-y-2">
                 {firstHalfLinks.map((link) => (
@@ -65,9 +65,9 @@ export function Footer() {
           {/* Follow Me + Magnetic Back to Top */}
           <div className="flex flex-col justify-between gap-6 md:col-span-4 md:items-end">
             <div className="w-full md:w-auto">
-              <h3 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-white">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-white">
                 Follow Me
-              </h3>
+              </h2>
               <div className="mt-4">
                 <SocialIcons size="sm" />
               </div>

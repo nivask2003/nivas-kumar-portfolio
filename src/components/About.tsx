@@ -160,7 +160,7 @@ export function About() {
                     >
                       <Image
                         src={SITE_CONFIG.photoPath}
-                        alt={SITE_CONFIG.photoAlt}
+                        alt={SITE_CONFIG.aboutPhotoAlt}
                         fill
                         sizes="(max-width: 768px) 280px, 380px"
                         className="origin-bottom scale-[1.06] object-contain object-bottom drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)]"
