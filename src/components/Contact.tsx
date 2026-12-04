@@ -248,10 +248,23 @@ export function Contact() {
         message: "",
         botcheck: "",
       });
-    } catch {
+    } catch (err: unknown) {
+      console.error("EmailJS error:", err);
+      const reason =
+        typeof err === "object" &&
+        err !== null &&
+        "text" in err &&
+        typeof (err as { text?: unknown }).text === "string"
+          ? (err as { text: string }).text
+          : err instanceof Error
+            ? err.message
+            : "";
+
       setStatus("error");
       setStatusMessage(
-        `Something went wrong sending your message. Please email me directly at ${SITE_CONFIG.email}.`
+        reason
+          ? `Unable to send message (${reason}). Please email me directly at ${SITE_CONFIG.email}.`
+          : `Something went wrong sending your message. Please email me directly at ${SITE_CONFIG.email}.`
       );
     }
   };
