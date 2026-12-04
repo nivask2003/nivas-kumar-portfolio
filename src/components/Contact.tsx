@@ -26,7 +26,33 @@ interface FormFields {
   botcheck: string;
 }
 
-type FieldErrors = Partial<Record<keyof Omit<FormFields, "botcheck">, string>>;
+type FieldErrors = Partial<
+  Record<keyof Omit<FormFields, "botcheck"> | "recaptcha", string>
+>;
+
+interface GrecaptchaInstance {
+  ready: (cb: () => void) => void;
+  render: (
+    container: HTMLElement,
+    params: {
+      sitekey: string;
+      theme?: "dark" | "light";
+      callback?: (token: string) => void;
+      "expired-callback"?: () => void;
+      "error-callback"?: () => void;
+    }
+  ) => number;
+  reset: (widgetId?: number) => void;
+}
+
+declare global {
+  interface Window {
+    grecaptcha?: GrecaptchaInstance;
+  }
+}
+
+const RECAPTCHA_SITE_KEY =
+  process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY?.trim() || "";
 
 function DottedGlobe() {
   const shouldReduceMotion = useReducedMotion();
@@ -122,8 +148,104 @@ export function Contact() {
     "idle" | "submitting" | "success" | "fallback" | "error"
   >("idle");
   const [statusMessage, setStatusMessage] = useState("");
+  const [recaptchaToken, setRecaptchaToken] = useState("");
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const infoListRef = useRef<HTMLDivElement>(null);
+  const formWrapperRef = useRef<HTMLDivElement>(null);
+  const recaptchaContainerRef = useRef<HTMLDivElement>(null);
+  const recaptchaWidgetIdRef = useRef<number | null>(null);
+
+  // Lazy-load Google reCAPTCHA v2 only when Contact section nears viewport (keeps initial LCP/TBT fast)
+  useEffect(() => {
+    if (!RECAPTCHA_SITE_KEY || !formWrapperRef.current) return;
+
+    let cancelled = false;
+    let pollTimer = 0;
+
+    const renderWidget = () => {
+      if (
+        cancelled ||
+        recaptchaWidgetIdRef.current !== null ||
+        !recaptchaContainerRef.current ||
+        !window.grecaptcha?.ready
+      ) {
+        return;
+      }
+
+      window.grecaptcha.ready(() => {
+        if (
+          cancelled ||
+          recaptchaWidgetIdRef.current !== null ||
+          !recaptchaContainerRef.current ||
+          !window.grecaptcha?.render
+        ) {
+          return;
+        }
+        recaptchaWidgetIdRef.current = window.grecaptcha.render(
+          recaptchaContainerRef.current,
+          {
+            sitekey: RECAPTCHA_SITE_KEY,
+            theme: "dark",
+            callback: (token: string) => {
+              setRecaptchaToken(token);
+              setErrors((prev) => {
+                if (!prev.recaptcha) return prev;
+                const copy = { ...prev };
+                delete copy.recaptcha;
+                return copy;
+              });
+            },
+            "expired-callback": () => setRecaptchaToken(""),
+            "error-callback": () => setRecaptchaToken(""),
+          }
+        );
+      });
+    };
+
+    const loadScript = () => {
+      if (window.grecaptcha?.render) {
+        renderWidget();
+        return;
+      }
+
+      const existing = document.querySelector<HTMLScriptElement>(
+        'script[src*="google.com/recaptcha/api.js"]'
+      );
+      if (!existing) {
+        const script = document.createElement("script");
+        script.src = "https://www.google.com/recaptcha/api.js?render=explicit";
+        script.async = true;
+        script.defer = true;
+        script.onload = renderWidget;
+        document.head.appendChild(script);
+      }
+
+      pollTimer = window.setInterval(() => {
+        if (window.grecaptcha?.ready) {
+          window.clearInterval(pollTimer);
+          renderWidget();
+        }
+      }, 150);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          loadScript();
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+
+    observer.observe(formWrapperRef.current);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(pollTimer);
+      observer.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (!infoListRef.current) return;
@@ -167,6 +289,9 @@ export function Contact() {
     }
     if (fields.message.trim().length < 10) {
       next.message = "Please enter a message of at least 10 characters.";
+    }
+    if (RECAPTCHA_SITE_KEY && !recaptchaToken) {
+      next.recaptcha = "Please complete the reCAPTCHA verification.";
     }
     return next;
   };
@@ -229,6 +354,7 @@ export function Contact() {
           subject: messageSubject,
           message: messageBody,
           to_name: SITE_CONFIG.name,
+          ...(recaptchaToken ? { "g-recaptcha-response": recaptchaToken } : {}),
         },
         { publicKey }
       );
@@ -248,8 +374,16 @@ export function Contact() {
         message: "",
         botcheck: "",
       });
+      setRecaptchaToken("");
+      if (recaptchaWidgetIdRef.current !== null) {
+        window.grecaptcha?.reset(recaptchaWidgetIdRef.current);
+      }
     } catch (err: unknown) {
       console.error("EmailJS error:", err);
+      setRecaptchaToken("");
+      if (recaptchaWidgetIdRef.current !== null) {
+        window.grecaptcha?.reset(recaptchaWidgetIdRef.current);
+      }
       const reason =
         typeof err === "object" &&
         err !== null &&
@@ -358,6 +492,7 @@ export function Contact() {
 
           {/* Center Column: Validated Contact Form */}
           <motion.div
+            ref={formWrapperRef}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-60px" }}
@@ -531,6 +666,21 @@ export function Contact() {
                   </p>
                 )}
               </div>
+
+              {/* Google reCAPTCHA v2 Checkbox (rendered when NEXT_PUBLIC_RECAPTCHA_SITE_KEY is configured) */}
+              {RECAPTCHA_SITE_KEY && (
+                <div id="contact-recaptcha" className="pt-1">
+                  <div
+                    ref={recaptchaContainerRef}
+                    className="min-h-[78px] overflow-x-auto"
+                  />
+                  {errors.recaptcha && (
+                    <p id="err-recaptcha" className="mt-1 text-xs text-red-300">
+                      {errors.recaptcha}
+                    </p>
+                  )}
+                </div>
+              )}
 
               <MagneticButton className="block w-full" strength={0.18}>
                 <button
