@@ -73,6 +73,26 @@ body {
   background-size: 56px 56px;
 }
 
+/* Subtle CSS shimmer sweep for the preloader indicator */
+@keyframes preloader-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.preloader-sweep {
+  animation: preloader-sweep 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-sweep {
+    animation: none;
+  }
+}
+
 /* Accessible high-visibility focus ring */
 @layer base {
   a:focus-visible,

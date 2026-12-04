@@ -11,6 +11,7 @@ import {
   useSpring,
 } from "framer-motion";
 import { ScrollTrigger } from "@/lib/animations";
+import { Preloader } from "./Preloader";
 
 function ScrollProgressBar() {
   const shouldReduceMotion = useReducedMotion();
@@ -78,6 +79,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
+      <Preloader />
       <ScrollProgressBar />
       <AnimatePresence mode="wait">
         <motion.div
