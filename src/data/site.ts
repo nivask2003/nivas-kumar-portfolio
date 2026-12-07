@@ -136,7 +136,7 @@ export const ABOUT_CONTENT = {
   ] as ExperienceItem[],
   education: {
     degree: "Bachelor of Computer Applications (BCA)",
-    institution: "Mannar Thirumai Naicker College",
+    institution: "Mannar Thirumalai Naicker College",
     period: "2021 – 2024",
   } as EducationItem,
 };
