@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ABOUT_CONTENT, SITE_CONFIG, SOCIAL_LINKS } from "@/data/site";
+import { FAQ_ITEMS } from "@/data/faq";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -22,9 +23,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const canonicalUrl = `${SITE_CONFIG.siteUrl}/`;
-const seoTitle = "Nivas Kumar | WordPress & Web Developer in Madurai";
+const seoTitle = "WordPress Developer in Madurai | Nivas Kumar, India";
 const seoDescription =
-  "I'm Nivas Kumar, a Web and WordPress Developer in Madurai, creating responsive websites, eCommerce solutions and modern web experiences.";
+  "Hire Nivas Kumar, a WordPress developer in Madurai, for responsive websites, WooCommerce stores, Elementor builds, SEO and performance optimization.";
 
 export const viewport: Viewport = {
   themeColor: "#07080C",
@@ -34,36 +35,30 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
+  applicationName: "Nivas Kumar Portfolio",
   alternates: {
     canonical: canonicalUrl,
+    languages: {
+      "en-IN": canonicalUrl,
+      "x-default": canonicalUrl,
+    },
   },
   title: {
     default: seoTitle,
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: seoDescription,
-  keywords: [
-    "Nivas Kumar Web Developer",
-    "WordPress Developer in Madurai",
-    "Freelance Web Developer in Madurai",
-    "Website Developer in Tamil Nadu",
-    "Full Stack Web Developer",
-    "React.js Developer",
-    "UI/UX Designer in Madurai",
-    "Professional Website Developer",
-    "E-commerce Website Developer",
-    "WordPress Website Designer",
-    "Nivas Kumar Portfolio",
-  ],
   authors: [{ name: SITE_CONFIG.name, url: canonicalUrl }],
   creator: SITE_CONFIG.name,
+  publisher: SITE_CONFIG.name,
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: canonicalUrl,
     siteName: "Nivas Kumar Portfolio",
-    title: seoTitle,
-    description: seoDescription,
+    title: "WordPress Developer in Madurai | Nivas Kumar",
+    description:
+      "Freelance WordPress and Web Developer in Madurai, Tamil Nadu. Building responsive websites, WooCommerce stores and SEO-friendly experiences.",
     images: [
       {
         url: "/images/nivas.webp",
@@ -75,8 +70,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: seoTitle,
-    description: seoDescription,
+    title: "WordPress Developer in Madurai | Nivas Kumar",
+    description:
+      "WordPress, Elementor and WooCommerce website development in Madurai and across India.",
     images: ["/images/nivas.webp"],
   },
   robots: {
@@ -87,6 +83,7 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 };
@@ -108,12 +105,12 @@ export default function RootLayout({
         "@id": `${canonicalUrl}#person`,
         name: SITE_CONFIG.name,
         alternateName: "Nivas Kumar",
-        jobTitle: "Web Developer & WordPress Developer",
+        jobTitle: "WordPress & Web Developer",
         description: ABOUT_CONTENT.summary,
         url: canonicalUrl,
         image: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.photoPath}`,
         email: `mailto:${SITE_CONFIG.email}`,
-        telephone: SITE_CONFIG.phone,
+        telephone: "+919244544591",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Madurai",
@@ -132,7 +129,7 @@ export default function RootLayout({
           ? { sameAs: verifiedSocialUrls }
           : {}),
         knowsAbout: [
-          "WordPress",
+          "WordPress Development",
           "Elementor Pro",
           "WooCommerce",
           "HTML5",
@@ -143,17 +140,21 @@ export default function RootLayout({
           "React.js",
           "Bootstrap 5",
           "Responsive Web Design",
-          "UI/UX Design",
           "Core Web Vitals",
-          "Technical SEO",
+          "On-Page SEO",
+          "Google Analytics 4",
+          "Google Tag Manager",
+          "Meta Pixel",
         ],
       },
       {
         "@type": "WebSite",
         "@id": `${canonicalUrl}#website`,
         name: "Nivas Kumar Portfolio",
+        description:
+          "Portfolio of Nivas Kumar, WordPress and Web Developer in Madurai, Tamil Nadu, India.",
         url: canonicalUrl,
-        inLanguage: "en",
+        inLanguage: "en-IN",
         publisher: {
           "@id": `${canonicalUrl}#person`,
         },
@@ -164,7 +165,7 @@ export default function RootLayout({
         url: canonicalUrl,
         name: seoTitle,
         description: seoDescription,
-        inLanguage: "en",
+        inLanguage: "en-IN",
         isPartOf: {
           "@id": `${canonicalUrl}#website`,
         },
@@ -190,6 +191,22 @@ export default function RootLayout({
             item: canonicalUrl,
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${canonicalUrl}#faqpage`,
+        url: `${canonicalUrl}#faq`,
+        isPartOf: {
+          "@id": `${canonicalUrl}#website`,
+        },
+        mainEntity: FAQ_ITEMS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
       },
     ],
   };

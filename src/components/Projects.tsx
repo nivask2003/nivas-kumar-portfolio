@@ -228,7 +228,7 @@ export function Projects() {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
                 <ul className="flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
                     <li
@@ -245,11 +245,12 @@ export function Projects() {
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Visit ${project.domain} (opens in a new tab)`}
-                    title={`Open ${project.domain}`}
-                    className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-brand-border-accent bg-brand-accent/10 text-brand-accent transition-colors duration-200 hover:bg-brand-accent-btn hover:text-white"
+                    aria-label={`View ${project.title} WordPress website (${project.domain}, opens in a new tab)`}
+                    title={`View ${project.title} Website`}
+                    className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-brand-border-accent bg-brand-accent/10 px-3 py-1.5 text-[11px] font-semibold text-brand-accent transition-colors duration-200 hover:bg-brand-accent-btn hover:text-white"
                   >
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    <span>View {project.title}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </MagneticButton>
               </div>

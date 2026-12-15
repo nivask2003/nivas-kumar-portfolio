@@ -411,12 +411,12 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-white/5 bg-brand-section py-20 sm:py-24"
+      className="border-t border-white/5 bg-brand-section-alt py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Freelance Web Developer in Madurai"
-          heading="Let's Build Something Amazing"
+          heading="Hire a WordPress Developer in Madurai"
           headingId="contact-heading"
         />
 

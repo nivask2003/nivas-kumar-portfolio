@@ -2,7 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Gauge, Globe, MonitorSmartphone, ShoppingBag } from "lucide-react";
+import {
+  BarChart3,
+  Gauge,
+  Globe,
+  Layers,
+  Search,
+  ShoppingBag,
+} from "lucide-react";
 import {
   SERVICES,
   SERVICES_HEADER,
@@ -13,9 +20,11 @@ import { SectionHeader } from "./SectionHeader";
 
 const SERVICE_ICONS: Record<ServiceItem["icon"], typeof Globe> = {
   wordpress: Globe,
-  responsive: MonitorSmartphone,
+  elementor: Layers,
   ecommerce: ShoppingBag,
   speed: Gauge,
+  seo: Search,
+  analytics: BarChart3,
 };
 
 export function Services() {
@@ -65,9 +74,13 @@ export function Services() {
           headingId="services-heading"
         />
 
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-brand-text-secondary">
+          {SERVICES_HEADER.subtitle}
+        </p>
+
         <div
           ref={gridRef}
-          className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {SERVICES.map((service) => {
             const Icon = SERVICE_ICONS[service.icon];

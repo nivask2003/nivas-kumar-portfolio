@@ -87,7 +87,7 @@ export function Navbar() {
 
         {/* Desktop Nav Links */}
         <nav aria-label="Primary Navigation" className="hidden lg:block">
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-4 xl:gap-5">
             {NAV_LINKS.map((link, index) => {
               const isActive = activeId === link.id;
               return (

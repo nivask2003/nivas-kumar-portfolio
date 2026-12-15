@@ -100,16 +100,16 @@ export function Hero() {
               </span>
             </div>
 
-            {/* 3-line Display Headline */}
+            {/* SEO Display Headline */}
             <h1
               id="hero-heading"
-              className="mt-6 font-display text-[2.45rem] font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl xl:text-[4.5rem]"
+              className="mt-6 font-display text-[2rem] font-black uppercase leading-[1.06] tracking-tight text-white sm:text-[2.6rem] xl:text-[3.15rem]"
             >
               <span className="hero-animate-line block">
-                {HERO_CONTENT.headlineLines[0]}
+                {HERO_CONTENT.headlineLines[0]}{" "}
               </span>
               <span className="hero-animate-line block text-brand-accent">
-                {HERO_CONTENT.headlineLines[1]}
+                {HERO_CONTENT.headlineLines[1]}{" "}
               </span>
               <span className="hero-animate-line block">
                 {HERO_CONTENT.headlineLines[2]}

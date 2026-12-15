@@ -7,6 +7,7 @@ import { TechStack } from "@/components/TechStack";
 import { Projects } from "@/components/Projects";
 import { Achievements } from "@/components/Achievements";
 import { Testimonials } from "@/components/Testimonials";
+import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
@@ -22,6 +23,7 @@ export default function HomePage() {
         <Projects />
         <Achievements />
         <Testimonials />
+        <FAQ />
         <Contact />
       </main>
       <Footer />

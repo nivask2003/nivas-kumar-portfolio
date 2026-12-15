@@ -37,13 +37,12 @@ export const SITE_CONFIG = {
   // TODO: Replace /public/images/nivas-hero.webp (transparent hero cutout) or /public/images/nivas.webp anytime.
   heroPhotoPath: "/images/nivas-hero.webp",
   photoPath: "/images/nivas.webp",
-  photoAlt: "Nivas Kumar - WordPress and Web Developer",
-  aboutPhotoAlt:
-    "Nivas Kumar - WordPress and Web Developer portrait with 2+ years of agency experience",
+  photoAlt: "Nivas Kumar, WordPress and Web Developer in Madurai",
+  aboutPhotoAlt: "Portrait of Nivas Kumar, Web Developer",
   signaturePath: "/images/signature.webp",
-  signatureAlt: "Handwritten signature of Nivas Kumar S",
+  signatureAlt: "Nivas Kumar signature",
   footerTagline:
-    "Crafting fast, bold and beautiful websites that make an impact.",
+    "Crafting fast, bold and responsive WordPress & WooCommerce websites in Madurai and across India.",
 } as const;
 
 export const NAV_LINKS: NavLinkItem[] = [
@@ -54,14 +53,19 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: "Projects", href: "#projects", id: "projects" },
   { label: "Achievements", href: "#achievements", id: "achievements" },
   { label: "Testimonials", href: "#testimonials", id: "testimonials" },
+  { label: "FAQs", href: "#faq", id: "faq" },
   { label: "Contact", href: "#contact", id: "contact" },
 ];
 
 export const HERO_CONTENT = {
   eyebrow: "WordPress & Web Developer in Madurai",
-  headlineLines: ["I BUILD", "FAST. BOLD.", "RESPONSIVE."] as const,
+  headlineLines: [
+    "WordPress Developer in Madurai",
+    "Building Fast, Responsive",
+    "Websites",
+  ] as const,
   intro:
-    "I'm Nivas Kumar, a Web Developer and WordPress Developer in Madurai building fast, responsive websites and eCommerce experiences with clean code.",
+    "Helping businesses create professional websites, powerful online stores, and better digital experiences with WordPress, Elementor Pro, WooCommerce, and clean code.",
   primaryCta: {
     label: "View My Work",
     href: "#projects",
@@ -90,9 +94,9 @@ export const ABOUT_CONTENT = {
   eyebrow: "About Me",
   badgeNumber: "2+",
   badgeLabel: "Years of Experience",
-  heading: "Turning Designs Into High-Converting Websites",
+  heading: "About Nivas Kumar, WordPress & Web Developer",
   summary:
-    "Results-driven Web Developer in Madurai, Tamil Nadu with 2+ years of agency experience building responsive websites with WordPress, Elementor Pro and WooCommerce. I convert designs into pixel-perfect layouts, optimize Core Web Vitals and PageSpeed, configure eCommerce stores, and set up tracking with Google Analytics, GTM and Meta Pixel. I manage projects end to end, from domain and hosting setup to launch and maintenance.",
+    "I'm Nivas Kumar S, a WordPress and Web Developer based in Madurai, Tamil Nadu, India, with 2+ years of professional experience building responsive, user-friendly websites for small businesses, schools, agencies, and remote clients across India. I specialize in WordPress website development, Elementor Pro, WooCommerce stores, payment gateway integrations, Core Web Vitals speed optimization, on-page SEO, and Google Analytics 4, Google Tag Manager, and Meta Pixel tracking.",
   checklist: [
     "Pixel-Perfect Design Implementation",
     "Fully Responsive",
@@ -141,26 +145,11 @@ export const ABOUT_CONTENT = {
   } as EducationItem,
 };
 
-// TODO: Replace "#" placeholders with your real GitHub, LinkedIn, Twitter/X, and Instagram URLs.
+// Only verified, active public profiles should be listed here (no placeholder "#" links).
 export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
-    name: "GitHub",
-    href: "#",
-    ariaLabel: "Nivas Kumar S on GitHub",
-  },
-  {
     name: "LinkedIn",
-    href: "#",
+    href: "https://www.linkedin.com/in/nivas-kumar-s-287941248/",
     ariaLabel: "Nivas Kumar S on LinkedIn",
-  },
-  {
-    name: "Twitter",
-    href: "#",
-    ariaLabel: "Nivas Kumar S on X (Twitter)",
-  },
-  {
-    name: "Instagram",
-    href: "#",
-    ariaLabel: "Nivas Kumar S on Instagram",
   },
 ];

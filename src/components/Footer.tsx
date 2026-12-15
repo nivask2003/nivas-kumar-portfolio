@@ -6,8 +6,9 @@ import { MagneticButton } from "./MagneticButton";
 import { SocialIcons } from "./SocialIcons";
 
 export function Footer() {
-  const firstHalfLinks = NAV_LINKS.slice(0, 4);
-  const secondHalfLinks = NAV_LINKS.slice(4);
+  const splitIndex = Math.ceil(NAV_LINKS.length / 2);
+  const firstHalfLinks = NAV_LINKS.slice(0, splitIndex);
+  const secondHalfLinks = NAV_LINKS.slice(splitIndex);
 
   return (
     <footer className="border-t border-white/10 bg-[#08090D] py-12">
