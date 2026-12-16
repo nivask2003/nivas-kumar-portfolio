@@ -11,7 +11,7 @@ import { buildBreadcrumbNode, createPageMetadata, getAbsoluteUrl } from "@/lib/s
 export const metadata: Metadata = createPageMetadata({
   title: "Website Development Projects | Nivas Kumar",
   description:
-    "Browse 6 WordPress and Elementor Pro website case studies built by Nivas Kumar S for travel, EdTech, coaching, and school websites.",
+    "Browse 6 WordPress and responsive website case studies built by Nivas Kumar S for travel, EdTech, coaching, and school websites.",
   path: "/projects",
 });
 
@@ -68,7 +68,7 @@ export default function ProjectsOverviewPage() {
             {PROJECTS_HEADER.heading}
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-brand-muted sm:text-lg">
-            Production WordPress websites delivered across travel, EdTech training, competitive coaching, and educational institutions with responsive design and on-page SEO foundations.
+            Production WordPress and front-end websites delivered across travel, EdTech training, competitive coaching, and educational institutions with responsive design and on-page SEO foundations.
           </p>
         </div>
       </section>

@@ -139,24 +139,24 @@ export const PROJECTS: ProjectItem[] = [
     category: "Education Institution",
     seoTitle: "Mannai Narayanasamy School Case Study | Nivas",
     seoDescription:
-      "School website built with WordPress, Elementor, responsive layouts, DNS and SSL setup for parent and student information.",
+      "Responsive school website built with HTML, CSS, JavaScript, and Bootstrap 3 for parent and student communication.",
     description:
-      "Mannai Narayanasamy Matric Hr. Sec. School website built for accessible parent and student communication.",
-    tags: ["WordPress", "Elementor", "Responsive", "DNS & SSL"],
+      "Mannai Narayanasamy Matric Hr. Sec. School website built with HTML, CSS, JavaScript, and Bootstrap 3 for accessible parent and student communication.",
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap 3"],
     url: "https://mannainarayanasamymatrichrsecschool.com",
     mockupAccent: "#FBBF24",
     mockupLabel: "Matric Hr. Sec. School",
     clientType: "Matriculation Higher Secondary School",
     goal: "Provide parents and prospective students with reliable access to school details, academics, and contact info.",
-    role: "WordPress Developer & Deployment Lead",
+    role: "Front-End Web Developer",
     whatIBuilt: [
-      "Responsive WordPress information architecture for school academics and announcements",
-      "Mobile-friendly navigation built for parents accessing notices from phones",
-      "Hosting setup, DNS configuration, and SSL certificate deployment for HTTPS",
+      "Responsive multi-section school layout built cleanly with HTML, CSS, JavaScript, and Bootstrap 3",
+      "Mobile-friendly grid and navigation structure for parents accessing school information on phones",
+      "Cross-browser interactive components and hosting, DNS, and SSL certificate deployment",
     ],
-    tools: ["WordPress", "Elementor Pro", "Hosting & DNS", "SSL Configuration"],
+    tools: ["HTML", "CSS", "JavaScript", "Bootstrap 3"],
     results: [
-      "Published an HTTPS-secured school website at mannainarayanasamymatrichrsecschool.com.",
+      "Published a responsive HTTPS-secured school website at mannainarayanasamymatrichrsecschool.com using HTML, CSS, JavaScript, and Bootstrap 3.",
     ],
     resultsTodo:
       "[TODO: Add confirmed parent/admissions feedback or engagement metrics.]",
