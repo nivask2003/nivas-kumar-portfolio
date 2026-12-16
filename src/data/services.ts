@@ -2,6 +2,8 @@ export interface ServiceItem {
   id: string;
   title: string;
   description: string;
+  href: string;
+  ctaLabel: string;
   icon: "wordpress" | "elementor" | "ecommerce" | "speed" | "seo" | "analytics";
 }
 
@@ -18,6 +20,8 @@ export const SERVICES: ServiceItem[] = [
     title: "WordPress Website Development",
     description:
       "Custom WordPress business websites, company portals, school sites, and landing pages with clean navigation and responsive layouts.",
+    href: "/services/wordpress-development",
+    ctaLabel: "Explore WordPress Development",
     icon: "wordpress",
   },
   {
@@ -25,6 +29,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Elementor Website Design",
     description:
       "Customizable WordPress pages built with Elementor Pro, turning design concepts into reusable, mobile-ready sections.",
+    href: "/services/responsive-web-design",
+    ctaLabel: "Explore Responsive Web Design",
     icon: "elementor",
   },
   {
@@ -32,6 +38,8 @@ export const SERVICES: ServiceItem[] = [
     title: "WooCommerce Development",
     description:
       "Complete online stores with product catalog setup, shopping carts, payment gateway integrations, and smooth checkout flows.",
+    href: "/services/woocommerce-development",
+    ctaLabel: "Explore WooCommerce Stores",
     icon: "ecommerce",
   },
   {
@@ -39,6 +47,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Website Speed Optimization",
     description:
       "Core Web Vitals improvements, image and asset optimization, and caching setup for faster mobile and desktop load times.",
+    href: "/services/speed-optimization",
+    ctaLabel: "Explore Speed Optimization",
     icon: "speed",
   },
   {
@@ -46,6 +56,8 @@ export const SERVICES: ServiceItem[] = [
     title: "On-Page SEO",
     description:
       "Search-friendly heading structure, metadata optimization, descriptive image alt text, schema, and clean internal linking.",
+    href: "/services/seo",
+    ctaLabel: "Explore SEO Services",
     icon: "seo",
   },
   {
@@ -53,6 +65,8 @@ export const SERVICES: ServiceItem[] = [
     title: "Analytics & Tracking",
     description:
       "Google Analytics 4 (GA4), Google Tag Manager, and Meta Pixel integration to measure traffic and enquiry conversions.",
+    href: "/services/seo",
+    ctaLabel: "Explore SEO & Analytics",
     icon: "analytics",
   },
 ];

@@ -23,11 +23,17 @@ export interface EducationItem {
   period: string;
 }
 
+const DEFAULT_SITE_URL = "https://nivas-kumar-portfolio.vercel.app";
+
 export const SITE_CONFIG = {
   name: "Nivas Kumar S",
   logoText: "NIVAS",
   title: "WordPress Developer & Front-End Developer",
-  siteUrl: "https://nivas-kumar-portfolio.vercel.app",
+  // Single domain variable — change NEXT_PUBLIC_SITE_URL or DEFAULT_SITE_URL when moving to a custom domain.
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(
+    /\/+$/,
+    ""
+  ),
   email: "nivask457@gmail.com",
   phone: "+91 9244544591",
   phoneHref: "tel:+919244544591",
@@ -46,15 +52,13 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { label: "Home", href: "#home", id: "home" },
-  { label: "About", href: "#about", id: "about" },
-  { label: "Services", href: "#services", id: "services" },
-  { label: "Skills", href: "#skills", id: "skills" },
-  { label: "Projects", href: "#projects", id: "projects" },
-  { label: "Achievements", href: "#achievements", id: "achievements" },
-  { label: "Testimonials", href: "#testimonials", id: "testimonials" },
-  { label: "FAQs", href: "#faq", id: "faq" },
-  { label: "Contact", href: "#contact", id: "contact" },
+  { label: "Home", href: "/", id: "home" },
+  { label: "About", href: "/about", id: "about" },
+  { label: "Services", href: "/services", id: "services" },
+  { label: "Projects", href: "/projects", id: "projects" },
+  { label: "Skills", href: "/#skills", id: "skills" },
+  { label: "FAQs", href: "/#faq", id: "faq" },
+  { label: "Contact", href: "/contact", id: "contact" },
 ];
 
 export const HERO_CONTENT = {

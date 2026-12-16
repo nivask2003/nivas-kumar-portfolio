@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
+  ArrowRight,
   BarChart3,
   Gauge,
   Globe,
@@ -111,6 +113,13 @@ export function Services() {
                     {service.description}
                   </p>
                 </div>
+                <Link
+                  href={service.href}
+                  className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-brand-accent transition-colors hover:text-white"
+                >
+                  <span>{service.ctaLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </motion.article>
             );
           })}

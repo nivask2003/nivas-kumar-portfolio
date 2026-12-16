@@ -10,10 +10,40 @@ import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { FAQ_ITEMS } from "@/data/faq";
+import { SITE_CONFIG } from "@/data/site";
+import { buildBreadcrumbNode, buildFaqNode, getAbsoluteUrl } from "@/lib/seo";
 
 export default function HomePage() {
+  const rootUrl = getAbsoluteUrl("/");
+  const homeSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${rootUrl}#profilepage`,
+        url: rootUrl,
+        name: "WordPress Developer in Madurai | Nivas Kumar, India",
+        description:
+          "Hire Nivas Kumar, a WordPress developer in Madurai, for responsive websites, WooCommerce stores, Elementor builds, SEO and performance optimization.",
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${rootUrl}#website` },
+        mainEntity: { "@id": `${rootUrl}#person` },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.heroPhotoPath}`,
+        },
+        breadcrumb: { "@id": `${rootUrl}#breadcrumb` },
+      },
+      buildBreadcrumbNode([{ name: "Home", path: "/" }], "/"),
+      buildFaqNode("/#faq", FAQ_ITEMS),
+    ],
+  };
+
   return (
     <MotionProvider>
+      <JsonLd data={homeSchema} />
       <Navbar />
       <main id="main-content">
         <Hero />

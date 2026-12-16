@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -233,8 +234,8 @@ export function About() {
               ))}
             </ul>
 
-            {/* More About Me Magnetic Toggle Button */}
-            <div className="mt-8">
+            {/* More About Me Magnetic Toggle Button + Dedicated Page Link */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <MagneticButton>
                 <button
                   type="button"
@@ -255,6 +256,14 @@ export function About() {
                   )}
                 </button>
               </MagneticButton>
+
+              <Link
+                href="/about"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-md border border-white/15 px-5 py-3 text-xs font-bold uppercase tracking-wider text-brand-text-secondary transition-colors hover:border-brand-accent hover:text-white"
+              >
+                <span>Full Developer Profile</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </motion.div>
         </div>

@@ -135,7 +135,11 @@ function DottedGlobe() {
   );
 }
 
-export function Contact() {
+interface ContactProps {
+  hideHeader?: boolean;
+}
+
+export function Contact({ hideHeader = false }: ContactProps = {}) {
   const [fields, setFields] = useState<FormFields>({
     name: "",
     email: "",
@@ -414,13 +418,15 @@ export function Contact() {
       className="border-t border-white/5 bg-brand-section-alt py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Freelance Web Developer in Madurai"
-          heading="Hire a WordPress Developer in Madurai"
-          headingId="contact-heading"
-        />
+        {!hideHeader && (
+          <SectionHeader
+            eyebrow="Freelance Web Developer in Madurai"
+            heading="Hire a WordPress Developer in Madurai"
+            headingId="contact-heading"
+          />
+        )}
 
-        <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
+        <div className={`${hideHeader ? "" : "mt-10 "}grid items-start gap-10 lg:grid-cols-12`}>
           {/* Left Column: Contact Info List */}
           <div ref={infoListRef} className="space-y-5 lg:col-span-4">
             <div className="contact-info-row flex items-start gap-4">

@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Send, X } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/data/site";
 import { MagneticButton } from "./MagneticButton";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [activeId, setActiveId] = useState<string>("home");
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
@@ -22,6 +25,8 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (pathname !== "/") return;
+
     const sectionIds = NAV_LINKS.map((link) => link.id);
     const elements = sectionIds
       .map((id) => document.getElementById(id))
@@ -46,7 +51,20 @@ export function Navbar() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
+
+  const isLinkActive = (link: (typeof NAV_LINKS)[number]) => {
+    if (pathname === "/") {
+      return activeId === link.id;
+    }
+    if (link.href === "/") {
+      return pathname === "/";
+    }
+    if (link.href.startsWith("/#")) {
+      return false;
+    }
+    return pathname === link.href || pathname.startsWith(`${link.href}/`);
+  };
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -72,8 +90,8 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <a
-          href="#home"
+        <Link
+          href="/"
           className="group inline-flex items-center gap-2 font-display text-lg font-extrabold tracking-wide text-white"
         >
           <span
@@ -83,13 +101,13 @@ export function Navbar() {
             &lt;/&gt;
           </span>
           <span>{SITE_CONFIG.logoText}</span>
-        </a>
+        </Link>
 
         {/* Desktop Nav Links */}
         <nav aria-label="Primary Navigation" className="hidden lg:block">
           <ul className="flex items-center gap-4 xl:gap-5">
             {NAV_LINKS.map((link, index) => {
-              const isActive = activeId === link.id;
+              const isActive = isLinkActive(link);
               return (
                 <motion.li
                   key={link.id}
@@ -100,10 +118,9 @@ export function Navbar() {
                     duration: 0.45,
                   }}
                 >
-                  <motion.a
+                  <Link
                     href={link.href}
                     aria-current={isActive ? "page" : undefined}
-                    whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                     className={`relative inline-block py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-200 ${
                       isActive
                         ? "text-white"
@@ -123,7 +140,7 @@ export function Navbar() {
                         className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-brand-accent"
                       />
                     )}
-                  </motion.a>
+                  </Link>
                 </motion.li>
               );
             })}
@@ -133,13 +150,13 @@ export function Navbar() {
         {/* Right CTA + Mobile Menu Toggle */}
         <div className="flex items-center gap-3">
           <MagneticButton className="hidden sm:inline-block">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-brand-accent-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-orange-glow transition-colors duration-200 hover:bg-brand-accent-hover"
             >
               <span>Let&apos;s Talk</span>
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            </Link>
           </MagneticButton>
 
           <button
@@ -174,10 +191,10 @@ export function Navbar() {
             <div className="pb-6 pt-4">
               <ul className="flex flex-col gap-1">
                 {NAV_LINKS.map((link) => {
-                  const isActive = activeId === link.id;
+                  const isActive = isLinkActive(link);
                   return (
                     <li key={link.id}>
-                      <a
+                      <Link
                         href={link.href}
                         onClick={() => setMobileOpen(false)}
                         aria-current={isActive ? "page" : undefined}
@@ -194,19 +211,19 @@ export function Navbar() {
                             className="h-1.5 w-1.5 rounded-full bg-brand-accent"
                           />
                         )}
-                      </a>
+                      </Link>
                     </li>
                   );
                 })}
               </ul>
-              <a
-                href="#contact"
+              <Link
+                href="/contact"
                 onClick={() => setMobileOpen(false)}
                 className="mt-4 flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-accent-btn px-4 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-accent-hover"
               >
                 <span>Let&apos;s Talk</span>
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </motion.nav>
         )}

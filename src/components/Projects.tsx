@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   motion,
   useReducedMotion,
@@ -220,7 +221,12 @@ export function Projects() {
 
                 <div className="mt-4 min-w-0">
                   <h3 className="break-words font-display text-lg font-bold text-white transition-colors [overflow-wrap:anywhere] group-hover:text-brand-accent">
-                    {project.domain}
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="hover:underline"
+                    >
+                      {project.title}
+                    </Link>
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-brand-muted">
                     {project.description}
@@ -240,19 +246,28 @@ export function Projects() {
                   ))}
                 </ul>
 
-                <MagneticButton strength={0.35}>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${project.title} WordPress website (${project.domain}, opens in a new tab)`}
-                    title={`View ${project.title} Website`}
-                    className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-brand-border-accent bg-brand-accent/10 px-3 py-1.5 text-[11px] font-semibold text-brand-accent transition-colors duration-200 hover:bg-brand-accent-btn hover:text-white"
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-white/15 bg-brand-bg px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
                   >
-                    <span>View {project.title}</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </MagneticButton>
+                    <span>Read Case Study</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                  <MagneticButton strength={0.35}>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit live ${project.title} site (${project.domain})`}
+                      title={`Visit ${project.domain}`}
+                      className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-brand-border-accent bg-brand-accent/10 px-3 py-1.5 text-[11px] font-semibold text-brand-accent transition-colors duration-200 hover:bg-brand-accent-btn hover:text-white"
+                    >
+                      <span>Live Site</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </MagneticButton>
+                </div>
               </div>
             </motion.article>
           ))}
