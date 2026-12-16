@@ -171,30 +171,30 @@ export const PROJECTS: ProjectItem[] = [
     category: "Education Institution",
     seoTitle: "Bhaarath Vidhya Bhavan Case Study | Nivas Kumar",
     seoDescription:
-      "WordPress website for Bhaarath Vidhya Bhavan Matriculation School featuring responsive campus layouts and performance tuning.",
+      "Responsive school website for Bhaarath Vidhya Bhavan built with HTML, CSS, JavaScript, and Bootstrap 5.",
     description:
-      "Bhaarath Vidhya Bhavan Matriculation Higher Secondary School website with clean campus and admissions layout.",
-    tags: ["WordPress", "Elementor", "Performance", "Responsive"],
+      "Bhaarath Vidhya Bhavan Matriculation Higher Secondary School website built with HTML, CSS, JavaScript, and Bootstrap 5.",
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap 5"],
     url: "https://bhaarathvidhyabhavan.com",
     mockupAccent: "#A78BFA",
     mockupLabel: "Matriculation Hr. Sec. School",
     clientType: "Matriculation Higher Secondary School",
-    goal: "Showcase school campus details, academic highlights, and admissions guidance in a clean, fast-loading layout.",
-    role: "WordPress & Performance Developer",
+    goal: "Showcase school campus details, academic highlights, and admissions guidance in a clean, fast-loading responsive layout.",
+    role: "Front-End & Performance Developer",
     whatIBuilt: [
-      "Custom Elementor Pro page sections highlighting campus facilities and admissions steps",
-      "Asset compression and clean layout structure for smoother mobile loading",
+      "Custom responsive campus and admissions pages built with HTML, CSS, JavaScript, and Bootstrap 5",
+      "Asset optimization and clean front-end structure for smoother mobile loading",
       "Cross-browser responsive checks across desktop and mobile screen widths",
     ],
-    tools: ["WordPress", "Elementor Pro", "CSS3", "Performance Optimization"],
+    tools: ["HTML", "CSS", "JavaScript", "Bootstrap 5"],
     results: [
-      "Delivered a clean, mobile-tested institutional website at bhaarathvidhyabhavan.com.",
+      "Delivered a clean, mobile-tested institutional website at bhaarathvidhyabhavan.com using HTML, CSS, JavaScript, and Bootstrap 5.",
     ],
     resultsTodo:
       "[TODO: Add confirmed Core Web Vitals / PageSpeed metrics once measured and approved to publish.]",
     screenshotTodo:
       "[TODO: Save a live desktop screenshot to /public/projects/bhaarathvidhyabhavan.webp and set previewImage.]",
-    relatedServiceSlug: "speed-optimization",
+    relatedServiceSlug: "responsive-web-design",
   },
   {
     slug: "railwayschoolmadurai",
@@ -203,24 +203,24 @@ export const PROJECTS: ProjectItem[] = [
     category: "Education Institution",
     seoTitle: "Railway School Madurai Case Study | Nivas Kumar",
     seoDescription:
-      "Responsive WordPress website for Railway Higher Secondary School, Madurai with mobile navigation and on-page SEO.",
+      "Responsive website for Railway Higher Secondary School, Madurai built with HTML, CSS, JavaScript, and Bootstrap 5.",
     description:
-      "Responsive WordPress website for Railway Higher Secondary School, Madurai with mobile-friendly navigation.",
-    tags: ["WordPress", "Elementor", "Cross-Browser", "SEO"],
+      "Responsive website for Railway Higher Secondary School, Madurai built with HTML, CSS, JavaScript, and Bootstrap 5.",
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap 5"],
     url: "https://railwayschoolmadurai.ac.in",
     mockupAccent: "#FB7185",
     mockupLabel: "Railway Hr. Sec. School, Madurai",
     clientType: "Higher Secondary School (Madurai, Tamil Nadu)",
     goal: "Modernize the school's digital presence in Madurai with organized sections, clear typography, and mobile usability.",
-    role: "WordPress & Front-End Developer",
+    role: "Front-End Web Developer",
     whatIBuilt: [
-      "Structured WordPress layout organizing school profile, academics, and student notices",
-      "Responsive navigation and accessible typography tested across browsers",
+      "Structured multi-page front-end layout built with HTML, CSS, JavaScript, and Bootstrap 5 for school profile, academics, and notices",
+      "Responsive navigation and accessible typography tested across desktop and mobile browsers",
       "Clean on-page metadata and heading organization for institutional pages",
     ],
-    tools: ["WordPress", "Elementor Pro", "HTML5", "CSS3", "On-Page SEO"],
+    tools: ["HTML", "CSS", "JavaScript", "Bootstrap 5", "On-Page SEO"],
     results: [
-      "Launched a structured, mobile-friendly website at railwayschoolmadurai.ac.in (receiving client appreciation for clean UI design and welcoming layout).",
+      "Launched a structured, mobile-friendly website at railwayschoolmadurai.ac.in built with HTML, CSS, JavaScript, and Bootstrap 5 (receiving client appreciation for clean UI design and welcoming layout).",
     ],
     resultsTodo:
       "[TODO: Add exact analytics or PageSpeed outcomes once verified with the school.]",

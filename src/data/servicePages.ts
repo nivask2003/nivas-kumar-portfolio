@@ -103,7 +103,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     relatedProjectSlugs: [
       "shreetourschennai",
       "brainbreakers",
-      "railwayschoolmadurai",
+      "yugaviacademy",
     ],
     faqs: [
       {
