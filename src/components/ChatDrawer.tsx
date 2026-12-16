@@ -299,10 +299,14 @@ export function ChatDrawer({ onClose }: ChatDrawerProps) {
                     : m
                 )
               );
-            } else if (
-              (event.type === "lead_error" || event.type === "error") &&
-              event.error
-            ) {
+            } else if (event.type === "lead_error" && event.error) {
+              setErrorBanner(event.error);
+              setMessages((prev) =>
+                prev.map((m) =>
+                  m.id === assistantMsgId ? { ...m, errorFallback: true } : m
+                )
+              );
+            } else if (event.type === "error" && event.error) {
               setErrorBanner(event.error);
               setMessages((prev) =>
                 prev.map((m) =>
@@ -310,9 +314,7 @@ export function ChatDrawer({ onClose }: ChatDrawerProps) {
                     ? {
                         ...m,
                         errorFallback: true,
-                        text:
-                          m.text ||
-                          "Automated delivery is unavailable right now. Please use the Contact form instead.",
+                        text: m.text || event.error || "Unable to reply right now.",
                       }
                     : m
                 )
@@ -341,6 +343,20 @@ export function ChatDrawer({ onClose }: ChatDrawerProps) {
         )
       );
     } finally {
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === assistantMsgId &&
+          !m.text.trim() &&
+          !m.projects?.length &&
+          !m.leadSaved
+            ? {
+                ...m,
+                errorFallback: true,
+                text: "Automated delivery is unavailable right now. Please use the Contact form instead.",
+              }
+            : m
+        )
+      );
       setIsStreaming(false);
     }
   };
