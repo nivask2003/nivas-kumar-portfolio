@@ -68,6 +68,38 @@ export const PROJECTS: ProjectItem[] = [
     relatedServiceSlug: "wordpress-development",
   },
   {
+    slug: "rgholidays",
+    domain: "rgholidays.in",
+    title: "RG Holidays",
+    category: "Travel & Tours · Madurai",
+    seoTitle: "RG Holidays Case Study | WordPress Travel Website",
+    seoDescription:
+      "WordPress and Elementor travel website for RG Holidays, a Madurai travel agency, built with Fluent Forms enquiry workflows.",
+    description:
+      "Responsive WordPress website for a Madurai travel agency built with Elementor and Fluent Forms for clean package discovery and lead capture.",
+    tags: ["WordPress", "Elementor", "Fluent Forms", "Madurai"],
+    url: "https://rgholidays.in/",
+    mockupAccent: "#38BDF8",
+    mockupLabel: "Madurai Travel Agency Portal",
+    clientType: "Travel & Tour Agency (Madurai, Tamil Nadu)",
+    goal: "Showcase India and tour packages cleanly with an inviting layout and streamlined booking/enquiry capture via Fluent Forms.",
+    role: "WordPress & Elementor Developer",
+    whatIBuilt: [
+      "Custom WordPress and Elementor page layouts showcasing travel packages cleanly across desktop and mobile",
+      "Structured customer enquiry and callback workflows using Fluent Forms",
+      "Cohesive color theme and mobile-friendly navigation tailored for travelers browsing from phones",
+    ],
+    tools: ["WordPress", "Elementor", "Fluent Forms", "Responsive CSS"],
+    results: [
+      "Launched a live Madurai travel agency website at rgholidays.in (receiving client appreciation for clean UI design and color selection).",
+    ],
+    resultsTodo:
+      "[TODO: Add confirmed booking/enquiry volume or PageSpeed metrics once verified with the client.]",
+    screenshotTodo:
+      "[TODO: Save a live desktop screenshot to /public/projects/rgholidays.webp and set previewImage.]",
+    relatedServiceSlug: "wordpress-development",
+  },
+  {
     slug: "brainbreakers",
     domain: "brainbreakers.in",
     title: "Brain Breakers Academy",

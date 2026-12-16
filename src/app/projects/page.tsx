@@ -11,7 +11,7 @@ import { buildBreadcrumbNode, createPageMetadata, getAbsoluteUrl } from "@/lib/s
 export const metadata: Metadata = createPageMetadata({
   title: "Website Development Projects | Nivas Kumar",
   description:
-    "Browse 6 WordPress and responsive website case studies built by Nivas Kumar S for travel, EdTech, coaching, and school websites.",
+    "Browse 7 WordPress and responsive website case studies built by Nivas Kumar S for travel, EdTech, coaching, and school websites.",
   path: "/projects",
 });
 

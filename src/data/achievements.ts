@@ -28,7 +28,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     id: "live-websites",
-    value: 6,
+    value: 7,
     suffix: "+",
     label: "Live Websites Delivered",
     icon: "websites",

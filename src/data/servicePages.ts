@@ -101,9 +101,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     timelineTodo:
       "[TODO: Confirm standard delivery timeframes by package size (e.g., landing page vs. multi-page business website).]",
     relatedProjectSlugs: [
+      "rgholidays",
       "shreetourschennai",
       "brainbreakers",
-      "yugaviacademy",
     ],
     faqs: [
       {
@@ -196,9 +196,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     timelineTodo:
       "[TODO: Confirm typical WooCommerce delivery timeframe once catalog/payment requirements are scoped.]",
     relatedProjectSlugs: [
+      "rgholidays",
       "shreetourschennai",
       "brainbreakers",
-      "yugaviacademy",
     ],
     faqs: [
       {
