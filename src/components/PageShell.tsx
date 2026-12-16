@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BackToTopButton } from "./BackToTopButton";
+import { ChatWidget } from "./ChatWidget";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 
@@ -17,6 +18,7 @@ export function PageShell({ children }: PageShellProps) {
       </main>
       <Footer />
       <BackToTopButton />
+      <ChatWidget />
     </>
   );
 }

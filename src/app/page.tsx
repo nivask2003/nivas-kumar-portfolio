@@ -10,6 +10,7 @@ import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
 import { BackToTopButton } from "@/components/BackToTopButton";
+import { ChatWidget } from "@/components/ChatWidget";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { FAQ_ITEMS } from "@/data/faq";
@@ -59,6 +60,7 @@ export default function HomePage() {
       </main>
       <Footer />
       <BackToTopButton />
+      <ChatWidget />
     </MotionProvider>
   );
 }
