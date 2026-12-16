@@ -4,6 +4,7 @@ import {
   FaGithub,
   FaInstagram,
   FaLinkedinIn,
+  FaWhatsapp,
   FaXTwitter,
 } from "react-icons/fa6";
 import { SOCIAL_LINKS, type SocialLinkItem } from "@/data/site";
@@ -14,6 +15,7 @@ const ICON_MAP: Record<SocialLinkItem["name"], typeof FaGithub> = {
   LinkedIn: FaLinkedinIn,
   Twitter: FaXTwitter,
   Instagram: FaInstagram,
+  WhatsApp: FaWhatsapp,
 };
 
 interface SocialIconsProps {

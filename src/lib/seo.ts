@@ -91,9 +91,9 @@ export function createPageMetadata({
 }
 
 export function getVerifiedSocialUrls(): string[] {
-  return SOCIAL_LINKS.map((item) => item.href).filter((href) =>
-    href.startsWith("http")
-  );
+  return SOCIAL_LINKS.filter(
+    (item) => item.name !== "WhatsApp" && item.href.startsWith("http")
+  ).map((item) => item.href);
 }
 
 export function buildPersonNode() {

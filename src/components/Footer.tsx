@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
 import { SERVICE_PAGES } from "@/data/servicePages";
 import { NAV_LINKS, SITE_CONFIG } from "@/data/site";
-import { MagneticButton } from "./MagneticButton";
 import { SocialIcons } from "./SocialIcons";
 
 export function Footer() {
@@ -68,8 +66,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Follow Me + Magnetic Back to Top */}
-          <div className="flex flex-col justify-between gap-6 md:col-span-3 md:items-end">
+          {/* Follow Me */}
+          <div className="flex flex-col justify-start gap-6 md:col-span-3 md:items-end">
             <div className="w-full md:w-auto">
               <h2 className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-white">
                 Follow Me
@@ -78,17 +76,6 @@ export function Footer() {
                 <SocialIcons size="sm" />
               </div>
             </div>
-
-            <MagneticButton className="self-end" strength={0.35}>
-              <a
-                href="#main-content"
-                aria-label="Back to top"
-                title="Back to top"
-                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md bg-brand-accent-btn text-white shadow-orange-glow transition-colors duration-200 hover:bg-brand-accent-hover"
-              >
-                <ArrowUp className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </MagneticButton>
           </div>
         </div>
 

@@ -5,7 +5,7 @@ export interface NavLinkItem {
 }
 
 export interface SocialLinkItem {
-  name: "GitHub" | "LinkedIn" | "Twitter" | "Instagram";
+  name: "GitHub" | "LinkedIn" | "Twitter" | "Instagram" | "WhatsApp";
   href: string;
   ariaLabel: string;
 }
@@ -152,8 +152,23 @@ export const ABOUT_CONTENT = {
 // Only verified, active public profiles should be listed here (no placeholder "#" links).
 export const SOCIAL_LINKS: SocialLinkItem[] = [
   {
+    name: "GitHub",
+    href: "https://github.com/nivask2003",
+    ariaLabel: "Nivas Kumar S on GitHub",
+  },
+  {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/nivas-kumar-s-287941248/",
     ariaLabel: "Nivas Kumar S on LinkedIn",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/mr._perfect_2003/",
+    ariaLabel: "Nivas Kumar S on Instagram",
+  },
+  {
+    name: "WhatsApp",
+    href: "https://wa.me/919244544591",
+    ariaLabel: "Chat with Nivas Kumar S on WhatsApp (+91 9244544591)",
   },
 ];
