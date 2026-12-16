@@ -55,15 +55,22 @@ const WELCOME_MESSAGE: ChatMessage = {
   text: "Hi! I'm Nivas AI — Nivas Kumar's portfolio assistant. Ask me about his WordPress, WooCommerce, or front-end services, browse live projects, or start a project enquiry (English, Tamil, or Tanglish).",
 };
 
-/** Renders simple inline **bold** segments safely as React elements without HTML injection. */
+/** Renders simple inline **bold** and *italic* segments safely without HTML injection. */
 function renderInlineBold(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
   return parts.map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
         <strong key={index} className="font-semibold text-white">
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={index} className="italic text-brand-text-secondary">
+          {part.slice(1, -1)}
+        </em>
       );
     }
     return <span key={index}>{part}</span>;

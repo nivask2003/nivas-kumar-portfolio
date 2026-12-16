@@ -165,9 +165,25 @@ export function sanitizeHistory(raw: unknown): ChatTurnInput[] {
       (item as { text?: unknown }).text,
       CHAT_LIMITS.maxHistoryItemLength
     );
-    if ((role === "user" || role === "model") && text.length > 0) {
+    if ((role !== "user" && role !== "model") || text.length === 0) continue;
+
+    // Skip leading assistant turns so conversation always starts with a user turn.
+    if (cleaned.length === 0 && role === "model") continue;
+
+    const prev = cleaned[cleaned.length - 1];
+    if (prev && prev.role === role) {
+      prev.text = `${prev.text}\n${text}`.slice(
+        0,
+        CHAT_LIMITS.maxHistoryItemLength
+      );
+    } else {
       cleaned.push({ role, text });
     }
+  }
+
+  // Current user message is appended next; avoid consecutive trailing user turns.
+  if (cleaned[cleaned.length - 1]?.role === "user") {
+    cleaned.pop();
   }
 
   return cleaned;

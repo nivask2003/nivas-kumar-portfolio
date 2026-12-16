@@ -211,7 +211,11 @@ export async function POST(request: Request) {
             const candidateParts = chunk.candidates?.[0]?.content?.parts;
             if (Array.isArray(candidateParts)) {
               for (const part of candidateParts) {
-                modelParts.push(part);
+                const hasText =
+                  typeof part.text === "string" && part.text.length > 0;
+                if (part.functionCall || hasText) {
+                  modelParts.push(part);
+                }
                 if (part.functionCall) {
                   functionCalls.push({
                     id: part.functionCall.id,
@@ -383,11 +387,26 @@ export async function POST(request: Request) {
         controller.close();
       } catch (err) {
         console.error("Nivas AI route error:", err);
+        const status =
+          typeof err === "object" &&
+          err !== null &&
+          "status" in err &&
+          typeof (err as { status?: unknown }).status === "number"
+            ? (err as { status: number }).status
+            : undefined;
+        const devHint =
+          process.env.NODE_ENV !== "production" && status
+            ? ` (Gemini status ${status} — check terminal logs / .env.local)`
+            : "";
+        const friendlyError =
+          status === 429
+            ? `Nivas AI is busy right now (rate limit). Please wait a moment or use the Contact form.${devHint}`
+            : `Sorry, Nivas AI ran into a temporary issue. Please use the Contact form or email nivask457@gmail.com.${devHint}`;
+
         controller.enqueue(
           encodeEvent({
             type: "error",
-            error:
-              "Sorry, Nivas AI ran into a temporary issue. Please use the Contact form or email nivask457@gmail.com.",
+            error: friendlyError,
           })
         );
         controller.close();
