@@ -20,7 +20,11 @@ function escapeHtml(value: string): string {
 async function storeLeadInSupabase(
   lead: ValidatedLeadPayload
 ): Promise<{ ok: boolean; error?: string }> {
-  const supabaseUrl = process.env.SUPABASE_URL?.trim().replace(/\/+$/, "");
+  const supabaseUrl = (
+    process.env.SUPABASE_URL?.trim() ||
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ||
+    ""
+  ).replace(/\/+$/, "");
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
   if (!supabaseUrl || !serviceRoleKey) {
