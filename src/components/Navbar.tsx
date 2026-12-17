@@ -82,7 +82,7 @@ export function Navbar() {
       initial={shouldReduceMotion ? false : { y: -76, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-      className={`sticky top-0 z-50 transition-all duration-200 ${
+      className={`hidden md:block sticky top-0 z-50 transition-all duration-200 ${
         scrolled
           ? "border-b border-white/10 bg-brand-bg/85 shadow-lg shadow-black/30 backdrop-blur-md"
           : "border-b border-transparent bg-brand-bg/70 backdrop-blur-sm"

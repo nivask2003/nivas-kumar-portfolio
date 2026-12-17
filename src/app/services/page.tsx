@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
+import { ServicesMobileExplorer } from "@/components/ServicesMobileExplorer";
 import { SERVICE_PAGES, SERVICES_OVERVIEW_PAGE } from "@/data/servicePages";
 import { buildBreadcrumbNode, createPageMetadata, getAbsoluteUrl } from "@/lib/seo";
 
@@ -52,7 +53,7 @@ export default function ServicesOverviewPage() {
     <PageShell>
       <JsonLd data={schema} />
 
-      <section className="hero-grid-pattern border-b border-white/10 bg-brand-bg py-14 sm:py-20">
+      <section className="hero-grid-pattern border-b border-white/10 bg-brand-bg py-10 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
@@ -63,18 +64,20 @@ export default function ServicesOverviewPage() {
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand-accent">
             {SERVICES_OVERVIEW_PAGE.eyebrow}
           </p>
-          <h1 className="mt-3 max-w-4xl font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 max-w-4xl font-display text-2xl font-extrabold leading-[1.12] tracking-tight text-white md:text-5xl">
             {SERVICES_OVERVIEW_PAGE.h1}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-brand-muted sm:text-lg">
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-brand-muted md:mt-5 md:text-lg">
             {SERVICES_OVERVIEW_PAGE.intro}
           </p>
         </div>
       </section>
 
-      <section className="bg-brand-section py-16 sm:py-20">
+      <section className="bg-brand-section py-10 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ServicesMobileExplorer services={SERVICE_PAGES} />
+
+          <div className="hidden gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
             {SERVICE_PAGES.map((service) => (
               <article
                 key={service.slug}

@@ -161,7 +161,7 @@ export default function AboutPage() {
               {TECH_STACK.map((tech) => (
                 <span
                   key={tech.name}
-                  className="rounded-md border border-white/15 bg-brand-surface px-3.5 py-2 font-mono text-xs font-medium text-white"
+                  className="rounded-full border border-white/15 bg-brand-surface px-3.5 py-2 font-mono text-xs font-medium text-white md:rounded-md"
                 >
                   {tech.name}
                 </span>
@@ -169,7 +169,7 @@ export default function AboutPage() {
               {TOOLING_CHIPS.map((chip) => (
                 <span
                   key={chip.name}
-                  className="rounded-md border border-brand-border-accent bg-brand-accent/10 px-3.5 py-2 font-mono text-xs font-medium text-brand-accent"
+                  className="rounded-full border border-brand-border-accent bg-brand-accent/10 px-3.5 py-2 font-mono text-xs font-medium text-brand-accent md:rounded-md"
                 >
                   {chip.name}
                 </span>
@@ -190,12 +190,16 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-5 border-l-2 border-brand-border-accent pl-4 md:border-l-0 md:pl-0">
               {ABOUT_CONTENT.experiences.map((exp) => (
                 <article
                   key={`${exp.company}-${exp.period}`}
-                  className="corner-cut-card rounded-xl border border-white/10 bg-brand-surface p-6"
+                  className="corner-cut-card relative rounded-xl border border-white/10 bg-brand-surface p-5 md:p-6"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[25px] top-6 h-3 w-3 rounded-full border-2 border-brand-bg bg-brand-accent shadow-[0_0_8px_#FF6B1A] md:hidden"
+                  />
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-lg font-bold text-white">
                       {exp.role}{" "}

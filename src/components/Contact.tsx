@@ -10,10 +10,11 @@ import {
   Loader2,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Send,
 } from "lucide-react";
-import { SITE_CONFIG } from "@/data/site";
+import { SITE_CONFIG, SOCIAL_LINKS } from "@/data/site";
 import { gsap, slideInLeft, slideInRight } from "@/lib/animations";
 import { MagneticButton } from "./MagneticButton";
 import { SectionHeader } from "./SectionHeader";
@@ -410,12 +411,15 @@ export function Contact({ hideHeader = false }: ContactProps = {}) {
   const errorEntries = Object.entries(errors) as Array<
     [keyof FieldErrors, string]
   >;
+  const whatsappHref =
+    SOCIAL_LINKS.find((item) => item.name === "WhatsApp")?.href ??
+    "https://wa.me/919244544591";
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-white/5 bg-brand-section-alt py-20 sm:py-24"
+      className="border-t border-white/5 bg-brand-section-alt py-12 md:py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {!hideHeader && (
@@ -426,7 +430,37 @@ export function Contact({ hideHeader = false }: ContactProps = {}) {
           />
         )}
 
-        <div className={`${hideHeader ? "" : "mt-10 "}grid items-start gap-10 lg:grid-cols-12`}>
+        {/* Mobile Quick Contact Bar (< 768px) */}
+        <div
+          aria-label="Direct contact actions"
+          className={`${hideHeader ? "" : "mt-6 "}grid grid-cols-3 gap-2.5 md:hidden`}
+        >
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl bg-brand-accent-btn px-2.5 py-2 text-xs font-bold text-white shadow-orange-glow active:scale-[0.98]"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+          <a
+            href={SITE_CONFIG.phoneHref}
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-brand-surface px-2.5 py-2 text-xs font-bold text-white active:scale-[0.98]"
+          >
+            <Phone className="h-4 w-4 shrink-0 text-brand-accent" aria-hidden="true" />
+            <span>Call</span>
+          </a>
+          <a
+            href={`mailto:${SITE_CONFIG.email}`}
+            className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-brand-surface px-2.5 py-2 text-xs font-bold text-white active:scale-[0.98]"
+          >
+            <Mail className="h-4 w-4 shrink-0 text-brand-accent" aria-hidden="true" />
+            <span>Email</span>
+          </a>
+        </div>
+
+        <div className={`${hideHeader ? "mt-6 md:mt-0 " : "mt-6 md:mt-10 "}grid items-start gap-10 lg:grid-cols-12`}>
           {/* Left Column: Contact Info List */}
           <div ref={infoListRef} className="space-y-5 lg:col-span-4">
             <div className="contact-info-row flex items-start gap-4">
@@ -578,7 +612,7 @@ export function Contact({ hideHeader = false }: ContactProps = {}) {
                     onChange={(e) =>
                       setFields((prev) => ({ ...prev, name: e.target.value }))
                     }
-                    className="min-h-[44px] w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-2.5 text-sm text-white placeholder:text-brand-muted/70 focus:border-brand-accent"
+                    className="min-h-[48px] w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-3 text-base text-white placeholder:text-brand-muted/70 focus:border-brand-accent md:min-h-[44px] md:py-2.5 md:text-sm"
                   />
                   {errors.name && (
                     <p id="err-name" className="mt-1 text-xs text-red-300">
@@ -598,6 +632,7 @@ export function Contact({ hideHeader = false }: ContactProps = {}) {
                     id="contact-email"
                     name="email"
                     type="email"
+                    inputMode="email"
                     required
                     autoComplete="email"
                     placeholder="Your Email"
@@ -607,7 +642,7 @@ export function Contact({ hideHeader = false }: ContactProps = {}) {
                     onChange={(e) =>
                       setFields((prev) => ({ ...prev, email: e.target.value }))
                     }
-                    className="min-h-[44px] w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-2.5 text-sm text-white placeholder:text-brand-muted/70 focus:border-brand-accent"
+                    className="min-h-[48px] w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-3 text-base text-white placeholder:text-brand-muted/70 focus:border-brand-accent md:min-h-[44px] md:py-2.5 md:text-sm"
                   />
                   {errors.email && (
                     <p id="err-email" className="mt-1 text-xs text-red-300">
@@ -636,7 +671,7 @@ export function Contact({ hideHeader = false }: ContactProps = {}) {
                   onChange={(e) =>
                     setFields((prev) => ({ ...prev, subject: e.target.value }))
                   }
-                  className="min-h-[44px] w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-2.5 text-sm text-white placeholder:text-brand-muted/70 focus:border-brand-accent"
+                  className="min-h-[48px] w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-3 text-base text-white placeholder:text-brand-muted/70 focus:border-brand-accent md:min-h-[44px] md:py-2.5 md:text-sm"
                 />
                 {errors.subject && (
                   <p id="err-subject" className="mt-1 text-xs text-red-300">
@@ -664,7 +699,7 @@ export function Contact({ hideHeader = false }: ContactProps = {}) {
                   onChange={(e) =>
                     setFields((prev) => ({ ...prev, message: e.target.value }))
                   }
-                  className="w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-2.5 text-sm text-white placeholder:text-brand-muted/70 focus:border-brand-accent"
+                  className="w-full rounded-lg border border-white/10 bg-brand-input px-3.5 py-3 text-base text-white placeholder:text-brand-muted/70 focus:border-brand-accent md:py-2.5 md:text-sm"
                 />
                 {errors.message && (
                   <p id="err-message" className="mt-1 text-xs text-red-300">
@@ -692,7 +727,7 @@ export function Contact({ hideHeader = false }: ContactProps = {}) {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-accent-btn px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-orange-glow transition-colors duration-200 hover:bg-brand-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-accent-btn px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-orange-glow transition-all duration-200 hover:bg-brand-accent-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 md:min-h-[48px] md:rounded-lg md:py-3"
                 >
                   {status === "submitting" ? (
                     <>

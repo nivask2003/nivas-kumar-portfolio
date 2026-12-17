@@ -103,7 +103,7 @@ export function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
                     />
                   </div>
                 ) : (
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-gradient-to-br from-[#12131A] via-[#0B0C10] to-[#171210] p-4">
+                  <div className="mockup-dark relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-gradient-to-br from-[#12131A] via-[#0B0C10] to-[#171210] p-4">
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-25 blur-2xl"

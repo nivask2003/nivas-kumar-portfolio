@@ -57,7 +57,8 @@ const WELCOME_MESSAGE: ChatMessage = {
 
 /** Renders simple inline **bold** and *italic* segments safely without HTML injection. */
 function renderInlineBold(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
+  const normalized = text.replace(/^\*\s+/gm, "• ");
+  const parts = normalized.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
   return parts.map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
@@ -401,7 +402,7 @@ export function ChatDrawer({ onClose }: ChatDrawerProps) {
         shouldReduceMotion ? undefined : { opacity: 0, y: 16, scale: 0.97 }
       }
       transition={{ duration: 0.2 }}
-      className="fixed bottom-20 left-3 right-3 z-50 flex max-h-[76vh] flex-col overflow-hidden rounded-2xl border border-white/15 bg-brand-surface shadow-card-dark sm:left-auto sm:right-6 sm:w-[400px]"
+      className="fixed bottom-[calc(132px+env(safe-area-inset-bottom))] left-3 right-3 z-50 flex max-h-[68vh] flex-col overflow-hidden rounded-2xl border border-white/15 bg-brand-surface shadow-card-dark sm:left-auto sm:right-6 sm:w-[400px] md:bottom-20 md:max-h-[76vh]"
     >
       {/* Drawer Header */}
       <div className="flex items-center justify-between border-b border-white/10 bg-brand-bg/90 px-4 py-3.5">

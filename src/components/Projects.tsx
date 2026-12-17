@@ -57,7 +57,7 @@ function ProjectPreview({ project }: { project: ProjectItem }) {
   return (
     <div
       ref={previewRef}
-      className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-gradient-to-br from-[#12131A] via-[#0B0C10] to-[#171210] p-3"
+      className="mockup-dark relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-gradient-to-br from-[#12131A] via-[#0B0C10] to-[#171210] p-3"
     >
       {/* Subtle colored ambient glow matching the project category */}
       <div
@@ -196,7 +196,7 @@ export function Projects() {
 
         <div
           ref={gridRef}
-          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3"
         >
           {visibleProjects.map((project, index) => (
             <motion.article
@@ -214,7 +214,7 @@ export function Projects() {
                     }
               }
               transition={CARD_SPRING_TRANSITION}
-              className="project-card group flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-brand-surface p-4"
+              className="project-card group flex w-[84vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-brand-surface p-4 md:w-auto md:max-w-none md:min-w-0"
             >
               <div className="min-w-0">
                 <ProjectPreview project={project} />
@@ -249,7 +249,7 @@ export function Projects() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-white/15 bg-brand-bg px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-white/15 bg-brand-bg px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:border-brand-accent hover:text-brand-accent active:scale-[0.98]"
                   >
                     <span>Read Case Study</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -261,7 +261,7 @@ export function Projects() {
                       rel="noopener noreferrer"
                       aria-label={`Visit live ${project.title} site (${project.domain})`}
                       title={`Visit ${project.domain}`}
-                      className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-brand-border-accent bg-brand-accent/10 px-3 py-1.5 text-[11px] font-semibold text-brand-accent transition-colors duration-200 hover:bg-brand-accent-btn hover:text-white"
+                      className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-brand-border-accent bg-brand-accent/10 px-3 py-1.5 text-[11px] font-semibold text-brand-accent transition-colors duration-200 hover:bg-brand-accent-btn hover:text-white active:scale-[0.98]"
                     >
                       <span>Live Site</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

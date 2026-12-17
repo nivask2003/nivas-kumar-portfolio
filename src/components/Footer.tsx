@@ -9,7 +9,7 @@ export function Footer() {
   const pageLinks = NAV_LINKS.filter((link) => !link.href.startsWith("/#"));
 
   return (
-    <footer className="border-t border-white/10 bg-[#08090D] py-12">
+    <footer className="border-t border-white/10 bg-brand-bg pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-12 md:bg-[#08090D] md:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Logo + Tagline */}

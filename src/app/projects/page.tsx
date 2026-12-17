@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, Globe } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
+import { ProjectsMobileExplorer } from "@/components/ProjectsMobileExplorer";
 import { PROJECTS, PROJECTS_HEADER } from "@/data/projects";
 import { buildBreadcrumbNode, createPageMetadata, getAbsoluteUrl } from "@/lib/seo";
 
@@ -53,7 +54,7 @@ export default function ProjectsOverviewPage() {
     <PageShell>
       <JsonLd data={schema} />
 
-      <section className="hero-grid-pattern border-b border-white/10 bg-brand-bg py-14 sm:py-20">
+      <section className="hero-grid-pattern border-b border-white/10 bg-brand-bg py-10 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
@@ -64,25 +65,27 @@ export default function ProjectsOverviewPage() {
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand-accent">
             {PROJECTS_HEADER.eyebrow}
           </p>
-          <h1 className="mt-3 max-w-4xl font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 max-w-4xl font-display text-2xl font-extrabold leading-[1.12] tracking-tight text-white md:text-5xl">
             {PROJECTS_HEADER.heading}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-brand-muted sm:text-lg">
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-brand-muted md:mt-5 md:text-lg">
             Production WordPress and front-end websites delivered across travel, EdTech training, competitive coaching, and educational institutions with responsive design and on-page SEO foundations.
           </p>
         </div>
       </section>
 
-      <section className="bg-brand-section py-16 sm:py-20">
+      <section className="bg-brand-section py-10 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ProjectsMobileExplorer projects={PROJECTS} />
+
+          <div className="hidden gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
             {PROJECTS.map((project) => (
               <article
                 key={project.slug}
                 className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-brand-surface p-5 transition-colors hover:border-brand-border-accent"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-gradient-to-br from-[#12131A] via-[#0B0C10] to-[#171210] p-3">
+                  <div className="mockup-dark relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-white/10 bg-gradient-to-br from-[#12131A] via-[#0B0C10] to-[#171210] p-3">
                     {project.previewImage ? (
                       <Image
                         src={project.previewImage}

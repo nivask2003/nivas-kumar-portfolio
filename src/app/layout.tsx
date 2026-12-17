@@ -8,6 +8,8 @@ import {
   createPageMetadata,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { PwaRegistrar } from "@/components/PwaRegistrar";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -32,16 +34,28 @@ const seoDescription =
   "Hire Nivas Kumar, a WordPress developer in Madurai, for responsive websites, WooCommerce stores, Elementor builds, SEO and performance optimization.";
 
 export const viewport: Viewport = {
-  themeColor: "#07080C",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#07080C" },
+    { media: "(prefers-color-scheme: light)", color: "#F8FAFC" },
+  ],
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
-export const metadata: Metadata = createPageMetadata({
-  title: seoTitle,
-  description: seoDescription,
-  path: "/",
-});
+export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: seoTitle,
+    description: seoDescription,
+    path: "/",
+  }),
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Nivas Portfolio",
+  },
+};
 
 export default function RootLayout({
   children,
@@ -70,7 +84,8 @@ export default function RootLayout({
           Skip to main content
         </a>
         <JsonLd data={globalSchema} />
-        {children}
+        <PwaRegistrar />
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

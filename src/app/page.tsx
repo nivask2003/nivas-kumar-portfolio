@@ -13,6 +13,8 @@ import { BackToTopButton } from "@/components/BackToTopButton";
 import { ChatWidget } from "@/components/ChatWidget";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { MobileAppBar } from "@/components/MobileAppBar";
+import { MobileTabBar } from "@/components/MobileTabBar";
 import { FAQ_ITEMS } from "@/data/faq";
 import { SITE_CONFIG } from "@/data/site";
 import { buildBreadcrumbNode, buildFaqNode, getAbsoluteUrl } from "@/lib/seo";
@@ -47,6 +49,7 @@ export default function HomePage() {
     <MotionProvider>
       <JsonLd data={homeSchema} />
       <Navbar />
+      <MobileAppBar />
       <main id="main-content">
         <Hero />
         <About />
@@ -61,6 +64,7 @@ export default function HomePage() {
       <Footer />
       <BackToTopButton />
       <ChatWidget />
+      <MobileTabBar />
     </MotionProvider>
   );
 }
