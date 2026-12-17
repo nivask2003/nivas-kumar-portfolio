@@ -251,9 +251,13 @@ export function Hero() {
                     <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="inline-flex min-h-[38px] items-center gap-1 text-xs font-semibold text-white"
+                        aria-label={`Read ${project.title} case study`}
+                        className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-white"
                       >
-                        <span>Case Study</span>
+                        <span>
+                          Case Study
+                          <span className="sr-only"> for {project.title}</span>
+                        </span>
                         <ArrowRight className="h-3 w-3 text-brand-accent" aria-hidden="true" />
                       </Link>
                       <a
@@ -261,7 +265,7 @@ export function Hero() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Visit live ${project.title} site`}
-                        className="inline-flex min-h-[38px] items-center gap-1 text-xs font-semibold text-brand-accent"
+                        className="inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-brand-accent"
                       >
                         <span>Live</span>
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />

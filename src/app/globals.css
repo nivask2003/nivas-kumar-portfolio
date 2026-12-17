@@ -31,10 +31,10 @@
     --brand-surface: 255 255 255;
     --brand-surface-elevated: 241 245 249;
     --brand-input: 255 255 255;
-    --brand-accent: 217 78 11;
-    --brand-accent-btn: 194 62 5;
-    --brand-accent-hover: 168 51 4;
-    --brand-accent-soft: 234 88 12;
+    --brand-accent: 180 56 4;
+    --brand-accent-btn: 170 50 2;
+    --brand-accent-hover: 148 42 2;
+    --brand-accent-soft: 194 65 12;
     --brand-text: 15 23 42;
     --brand-text-secondary: 51 65 85;
     --brand-muted: 71 85 105;
@@ -42,6 +42,24 @@
 
   html[data-theme="light"] .text-white {
     color: rgb(15 23 42) !important;
+  }
+
+  html[data-theme="light"] .text-emerald-400,
+  html[data-theme="light"] .text-emerald-200 {
+    color: #065f46 !important;
+  }
+
+  html[data-theme="light"] .bg-emerald-400 {
+    background-color: #047857 !important;
+  }
+
+  html[data-theme="light"] .text-amber-300 {
+    color: #92400e !important;
+  }
+
+  html[data-theme="light"] .text-red-300,
+  html[data-theme="light"] .text-red-200 {
+    color: #991b1b !important;
   }
 
   html[data-theme="light"] .bg-brand-accent-btn,

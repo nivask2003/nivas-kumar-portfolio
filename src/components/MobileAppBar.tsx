@@ -71,6 +71,7 @@ export function MobileAppBar() {
           ) : (
             <Link
               href="/"
+              aria-label={`${SITE_CONFIG.name} Home`}
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-1.5 font-display text-sm font-extrabold tracking-wide text-white active:scale-95"
             >
               <span
@@ -79,7 +80,7 @@ export function MobileAppBar() {
               >
                 &lt;/&gt;
               </span>
-              {pathname !== "/" && <span className="sr-only">{SITE_CONFIG.logoText}</span>}
+              <span className="sr-only">{SITE_CONFIG.logoText} Home</span>
             </Link>
           )}
         </div>
