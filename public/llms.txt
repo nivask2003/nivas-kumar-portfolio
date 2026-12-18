@@ -1,0 +1,34 @@
+# Nivas Kumar Portfolio
+
+> Nivas Kumar S is a WordPress Developer and Web Developer in Madurai, Tamil Nadu, India, with 2+ years of agency experience building responsive business websites, Elementor Pro layouts, WooCommerce stores, speed-optimized builds, and SEO-friendly web experiences for local and remote clients.
+
+## Core Pages
+
+- [Home](https://nivas-kumar-portfolio.vercel.app/): Portfolio overview, skills, featured projects, FAQs, and contact details.
+- [About Nivas Kumar S](https://nivas-kumar-portfolio.vercel.app/about): Background, 2+ years of agency experience, education, and full technical stack.
+- [Services Overview](https://nivas-kumar-portfolio.vercel.app/services): Dedicated WordPress, WooCommerce, responsive web design, speed optimization, and technical SEO services.
+- [Projects & Case Studies](https://nivas-kumar-portfolio.vercel.app/projects): Production portfolio projects across travel, EdTech training, competitive exam coaching, and schools.
+- [Contact Nivas Kumar S](https://nivas-kumar-portfolio.vercel.app/contact): Project enquiry form, WhatsApp (+91 9244544591), phone, and email (nivask457@gmail.com).
+
+## Services
+
+- [WordPress Development](https://nivas-kumar-portfolio.vercel.app/services/wordpress-development): Custom WordPress sites, Elementor Pro templates, forms, hosting, SSL, and DNS setup.
+- [WooCommerce Development](https://nivas-kumar-portfolio.vercel.app/services/woocommerce-development): Online stores, product configuration, checkout customization, and payment gateway setup.
+- [Responsive Web Design](https://nivas-kumar-portfolio.vercel.app/services/responsive-web-design): Mobile-first UI implementation with HTML5, CSS3, JavaScript, React, and Bootstrap 5.
+- [WordPress Speed Optimization](https://nivas-kumar-portfolio.vercel.app/services/speed-optimization): Core Web Vitals optimization, image compression, caching, and render-blocking cleanup.
+- [On-Page & Technical SEO](https://nivas-kumar-portfolio.vercel.app/services/seo): Semantic headings, metadata, XML sitemaps, schema markup, GA4, GTM, and Meta Pixel setup.
+
+## Case Studies
+
+- [Shree Tours Chennai](https://nivas-kumar-portfolio.vercel.app/projects/shreetourschennai): Responsive WordPress pilgrimage tour package website with enquiry flows.
+- [RG Holidays](https://nivas-kumar-portfolio.vercel.app/projects/rgholidays): Madurai travel agency website built with WordPress, Elementor, and Fluent Forms.
+- [Brain Breakers Academy](https://nivas-kumar-portfolio.vercel.app/projects/brainbreakers): Responsive WordPress EdTech diploma course portal with lead capture.
+- [Yugavi Academy](https://nivas-kumar-portfolio.vercel.app/projects/yugaviacademy): Competitive exam coaching website built with WordPress and on-page SEO.
+- [Mannai Narayanasamy School](https://nivas-kumar-portfolio.vercel.app/projects/mannainarayanasamymatrichrsecschool): School website built with HTML, CSS, JavaScript, and Bootstrap 3.
+- [Bhaarath Vidhya Bhavan](https://nivas-kumar-portfolio.vercel.app/projects/bhaarathvidhyabhavan): Matriculation school website built with HTML, CSS, JavaScript, and Bootstrap 5.
+- [Railway School Madurai](https://nivas-kumar-portfolio.vercel.app/projects/railwayschoolmadurai): Higher secondary school website built with HTML, CSS, JavaScript, and Bootstrap 5.
+
+## Optional
+
+- [Resume (PDF)](https://nivas-kumar-portfolio.vercel.app/Nivas_Kumar_ATS_Resume_Updated.pdf): ATS-friendly resume of Nivas Kumar S.
+- [XML Sitemap](https://nivas-kumar-portfolio.vercel.app/sitemap.xml): Canonical list of indexable portfolio pages.

@@ -109,7 +109,7 @@ export function buildPersonNode() {
     description: ABOUT_CONTENT.summary,
     url: rootUrl,
     image: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.photoPath}`,
-    email: `mailto:${SITE_CONFIG.email}`,
+    email: SITE_CONFIG.email,
     telephone: "+919244544591",
     address: {
       "@type": "PostalAddress",
@@ -161,7 +161,7 @@ export function buildProfessionalServiceNode() {
     image: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.photoPath}`,
     description:
       "Freelance WordPress, Elementor Pro, WooCommerce, responsive web design, speed optimization, and technical SEO services in Madurai, Tamil Nadu, and remotely across India.",
-    email: `mailto:${SITE_CONFIG.email}`,
+    email: SITE_CONFIG.email,
     telephone: "+919244544591",
     address: {
       "@type": "PostalAddress",
@@ -178,13 +178,24 @@ export function buildProfessionalServiceNode() {
       "@id": `${rootUrl}#person`,
     },
     ...(verifiedSocialUrls.length > 0 ? { sameAs: verifiedSocialUrls } : {}),
-    serviceType: [
-      "WordPress Website Development",
-      "WooCommerce Development",
-      "Responsive Web Design",
-      "WordPress Speed Optimization",
-      "On-Page & Technical SEO",
-    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "WordPress & Web Development Services",
+      itemListElement: [
+        "WordPress Website Development",
+        "WooCommerce Development",
+        "Responsive Web Design",
+        "WordPress Speed Optimization",
+        "On-Page & Technical SEO",
+      ].map((serviceName) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: serviceName,
+          serviceType: serviceName,
+        },
+      })),
+    },
   };
 }
 
