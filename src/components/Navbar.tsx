@@ -10,7 +10,6 @@ import { MagneticButton } from "./MagneticButton";
 
 export function Navbar() {
   const pathname = usePathname();
-  const [activeId, setActiveId] = useState<string>("home");
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
   const shouldReduceMotion = useReducedMotion();
@@ -24,46 +23,16 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    if (pathname !== "/") return;
-
-    const sectionIds = NAV_LINKS.map((link) => link.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-25% 0px -55% 0px",
-        threshold: [0.15, 0.4, 0.7],
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [pathname]);
+  const currentPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
 
   const isLinkActive = (link: (typeof NAV_LINKS)[number]) => {
-    if (pathname === "/") {
-      return activeId === link.id;
-    }
-    if (link.href === "/") {
-      return pathname === "/";
-    }
     if (link.href.startsWith("/#")) {
       return false;
     }
-    return pathname === link.href || pathname.startsWith(`${link.href}/`);
+    if (link.href === "/") {
+      return currentPath === "/";
+    }
+    return currentPath === link.href || currentPath.startsWith(`${link.href}/`);
   };
 
   useEffect(() => {

@@ -14,6 +14,7 @@ const TABS = [
 
 export function MobileTabBar() {
   const pathname = usePathname();
+  const currentPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
 
   return (
     <nav
@@ -25,8 +26,9 @@ export function MobileTabBar() {
           const Icon = tab.icon;
           const isActive =
             tab.href === "/"
-              ? pathname === "/"
-              : pathname === tab.href || pathname.startsWith(`${tab.href}/`);
+              ? currentPath === "/"
+              : currentPath === tab.href ||
+                currentPath.startsWith(`${tab.href}/`);
 
           return (
             <li key={tab.href}>
