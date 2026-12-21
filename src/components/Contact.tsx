@@ -413,7 +413,7 @@ export function Contact({ hideHeader = false }: ContactProps = {}) {
   >;
   const whatsappHref =
     SOCIAL_LINKS.find((item) => item.name === "WhatsApp")?.href ??
-    "https://wa.me/919244544591";
+    "https://wa.me/918098988198";
 
   return (
     <section

@@ -35,8 +35,8 @@ export const SITE_CONFIG = {
     ""
   ),
   email: "nivask457@gmail.com",
-  phone: "+91 9244544591",
-  phoneHref: "tel:+919244544591",
+  phone: "+91 8098988198",
+  phoneHref: "tel:+918098988198",
   location: "Madurai, Tamil Nadu, India",
   availability: "Open to Remote / Available for Freelance",
   cvPath: "/Nivas_Kumar_ATS_Resume_Updated.pdf",
@@ -168,7 +168,7 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
   },
   {
     name: "WhatsApp",
-    href: "https://wa.me/919244544591",
-    ariaLabel: "Chat with Nivas Kumar S on WhatsApp (+91 9244544591)",
+    href: "https://wa.me/918098988198",
+    ariaLabel: "Chat with Nivas Kumar S on WhatsApp (+91 8098988198)",
   },
 ];

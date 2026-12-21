@@ -110,7 +110,7 @@ export function buildPersonNode() {
     url: rootUrl,
     image: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.photoPath}`,
     email: SITE_CONFIG.email,
-    telephone: "+919244544591",
+    telephone: "+918098988198",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Madurai",
@@ -162,7 +162,7 @@ export function buildProfessionalServiceNode() {
     description:
       "Freelance WordPress, Elementor Pro, WooCommerce, responsive web design, speed optimization, and technical SEO services in Madurai, Tamil Nadu, and remotely across India.",
     email: SITE_CONFIG.email,
-    telephone: "+919244544591",
+    telephone: "+918098988198",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Madurai",

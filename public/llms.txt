@@ -8,7 +8,7 @@
 - [About Nivas Kumar S](https://nivas-kumar-portfolio.vercel.app/about): Background, 2+ years of agency experience, education, and full technical stack.
 - [Services Overview](https://nivas-kumar-portfolio.vercel.app/services): Dedicated WordPress, WooCommerce, responsive web design, speed optimization, and technical SEO services.
 - [Projects & Case Studies](https://nivas-kumar-portfolio.vercel.app/projects): Production portfolio projects across travel, EdTech training, competitive exam coaching, and schools.
-- [Contact Nivas Kumar S](https://nivas-kumar-portfolio.vercel.app/contact): Project enquiry form, WhatsApp (+91 9244544591), phone, and email (nivask457@gmail.com).
+- [Contact Nivas Kumar S](https://nivas-kumar-portfolio.vercel.app/contact): Project enquiry form, WhatsApp (+91 8098988198), phone, and email (nivask457@gmail.com).
 
 ## Services
 
