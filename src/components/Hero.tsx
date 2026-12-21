@@ -51,7 +51,9 @@ export function Hero() {
     if (!leftColumnRef.current) return;
     const mm = gsap.matchMedia();
 
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    mm.add(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      () => {
       const blocks = leftColumnRef.current?.querySelectorAll(".hero-animate-line");
       if (!blocks || blocks.length === 0) return;
 

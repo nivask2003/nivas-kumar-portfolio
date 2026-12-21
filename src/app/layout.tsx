@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import {
   buildPersonNode,
@@ -8,6 +7,7 @@ import {
   buildWebSiteNode,
   createPageMetadata,
 } from "@/lib/seo";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
 import { JsonLd } from "@/components/JsonLd";
 import { PwaRegistrar } from "@/components/PwaRegistrar";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -87,18 +87,7 @@ export default function RootLayout({
         <JsonLd data={globalSchema} />
         <PwaRegistrar />
         <ThemeProvider>{children}</ThemeProvider>
-        <Script
-          id="gtm-script"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-TBCF8F3Z"
-          strategy="afterInteractive"
-        />
-        <Script id="gtm-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-          `}
-        </Script>
+        <GoogleTagManager containerId="GTM-TBCF8F3Z" />
       </body>
     </html>
   );

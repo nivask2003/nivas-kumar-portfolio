@@ -249,9 +249,13 @@ export function Projects() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Link
                     href={`/projects/${project.slug}`}
+                    aria-label={`Read ${project.title} case study`}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-white/15 bg-brand-bg px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:border-brand-accent hover:text-brand-accent active:scale-[0.98]"
                   >
-                    <span>Read Case Study</span>
+                    <span>
+                      Read Case Study
+                      <span className="sr-only"> for {project.title}</span>
+                    </span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                   <MagneticButton strength={0.35}>

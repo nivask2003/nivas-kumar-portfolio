@@ -141,9 +141,13 @@ export default function ProjectsOverviewPage() {
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4">
                   <Link
                     href={`/projects/${project.slug}`}
+                    aria-label={`Read ${project.title} case study`}
                     className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-white/15 bg-brand-bg px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
                   >
-                    <span>Read Case Study</span>
+                    <span>
+                      Read Case Study
+                      <span className="sr-only"> for {project.title}</span>
+                    </span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                   <a

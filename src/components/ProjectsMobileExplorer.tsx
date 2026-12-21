@@ -192,9 +192,13 @@ export function ProjectsMobileExplorer({
             <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/10 pt-3.5">
               <Link
                 href={`/projects/${project.slug}`}
+                aria-label={`Read ${project.title} case study`}
                 className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-brand-bg px-3 text-xs font-bold text-white active:scale-[0.98]"
               >
-                <span>Case Study</span>
+                <span>
+                  Case Study
+                  <span className="sr-only"> for {project.title}</span>
+                </span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <a
