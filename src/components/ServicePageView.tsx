@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, HelpCircle } from "lucide-react";
-import { PROJECTS, type ProjectItem } from "@/data/projects";
+import { PROJECTS } from "@/data/projects";
 import type { ServicePageData } from "@/data/servicePages";
 import {
   buildBreadcrumbNode,
@@ -12,11 +12,10 @@ import { JsonLd } from "./JsonLd";
 
 interface ServicePageViewProps {
   service: ServicePageData;
-  allProjects?: ProjectItem[];
 }
 
-export function ServicePageView({ service, allProjects }: ServicePageViewProps) {
-  const relatedProjects = (allProjects ?? PROJECTS).filter((project) =>
+export function ServicePageView({ service }: ServicePageViewProps) {
+  const relatedProjects = PROJECTS.filter((project) =>
     service.relatedProjectSlugs.includes(project.slug)
   );
 

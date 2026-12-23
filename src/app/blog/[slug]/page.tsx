@@ -15,20 +15,13 @@ import { BlogViewCounter } from "@/components/BlogViewCounter";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
-import { BLOG_POSTS } from "@/data/blog";
+import { BLOG_POSTS, getBlogPostBySlug } from "@/data/blog";
 import { SITE_CONFIG } from "@/data/site";
-import {
-  getEffectiveBlogPostBySlug,
-  getEffectiveBlogPosts,
-  getEffectiveServicePages,
-} from "@/lib/cmsStore";
 import {
   buildBreadcrumbNode,
   createPageMetadata,
   getAbsoluteUrl,
 } from "@/lib/seo";
-
-export const dynamicParams = true;
 
 interface BlogArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -54,7 +47,7 @@ export async function generateMetadata({
   params,
 }: BlogArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getEffectiveBlogPostBySlug(slug);
+  const post = getBlogPostBySlug(slug);
   if (!post) {
     return {};
   }
@@ -73,11 +66,7 @@ export default async function BlogArticlePage({
   params,
 }: BlogArticlePageProps) {
   const { slug } = await params;
-  const [post, allPosts, servicePages] = await Promise.all([
-    getEffectiveBlogPostBySlug(slug),
-    getEffectiveBlogPosts(),
-    getEffectiveServicePages(),
-  ]);
+  const post = getBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
@@ -86,7 +75,7 @@ export default async function BlogArticlePage({
   const pagePath = `/blog/${post.slug}`;
   const pageUrl = getAbsoluteUrl(pagePath);
   const rootUrl = getAbsoluteUrl("/");
-  const relatedPosts = allPosts.filter(
+  const relatedPosts = BLOG_POSTS.filter(
     (item) => item.slug !== post.slug
   ).slice(0, 3);
 
@@ -310,8 +299,6 @@ export default async function BlogArticlePage({
           {/* Right 4 Columns: TOC, Trending Blogs, Categories, Services, Hire Me Form */}
           <div className="lg:col-span-4">
             <BlogSidebar
-              posts={allPosts}
-              services={servicePages}
               currentSlug={post.slug}
               defaultServiceSlug={post.relatedServiceSlug}
               sections={post.sections}

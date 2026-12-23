@@ -5,33 +5,16 @@ import {
   createServicePageMetadata,
   getServiceBySlug,
 } from "@/data/servicePages";
-import {
-  getEffectiveProjects,
-  getEffectiveServicePageBySlug,
-} from "@/lib/cmsStore";
-import { createPageMetadata } from "@/lib/seo";
 
 const SLUG = "seo" as const;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const service = await getEffectiveServicePageBySlug(SLUG);
-  if (!service) return createServicePageMetadata(SLUG);
-  return createPageMetadata({
-    title: service.seoTitle,
-    description: service.metaDescription,
-    path: service.path,
-  });
-}
+export const metadata: Metadata = createServicePageMetadata(SLUG);
 
-export default async function SeoServicesPage() {
-  const [cmsService, allProjects] = await Promise.all([
-    getEffectiveServicePageBySlug(SLUG),
-    getEffectiveProjects(),
-  ]);
-  const service = cmsService ?? getServiceBySlug(SLUG)!;
+export default function SeoServicesPage() {
+  const service = getServiceBySlug(SLUG)!;
   return (
     <PageShell>
-      <ServicePageView service={service} allProjects={allProjects} />
+      <ServicePageView service={service} />
     </PageShell>
   );
 }

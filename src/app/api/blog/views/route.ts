@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getEffectiveBlogPostBySlug } from "@/lib/cmsStore";
+import { getBlogPostBySlug } from "@/data/blog";
 import {
   getAllBlogViewCounts,
   incrementBlogViewCount,
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   }
 
   const slug = sanitizeText((body as { slug?: unknown })?.slug, 120);
-  if (!slug || !(await getEffectiveBlogPostBySlug(slug))) {
+  if (!slug || !getBlogPostBySlug(slug)) {
     return NextResponse.json({ error: "Unknown article slug." }, { status: 400 });
   }
 

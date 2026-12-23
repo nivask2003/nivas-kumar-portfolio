@@ -17,17 +17,9 @@ import { MobileAppBar } from "@/components/MobileAppBar";
 import { MobileTabBar } from "@/components/MobileTabBar";
 import { FAQ_ITEMS } from "@/data/faq";
 import { SITE_CONFIG } from "@/data/site";
-import {
-  getEffectiveProjects,
-  getEffectiveServiceCards,
-} from "@/lib/cmsStore";
 import { buildBreadcrumbNode, buildFaqNode, getAbsoluteUrl } from "@/lib/seo";
 
-export default async function HomePage() {
-  const [serviceCards, projects] = await Promise.all([
-    getEffectiveServiceCards(),
-    getEffectiveProjects(),
-  ]);
+export default function HomePage() {
   const rootUrl = getAbsoluteUrl("/");
   const homeSchema = {
     "@context": "https://schema.org",
@@ -59,11 +51,11 @@ export default async function HomePage() {
       <Navbar />
       <MobileAppBar />
       <main id="main-content">
-        <Hero projects={projects} />
+        <Hero />
         <About />
-        <Services items={serviceCards} />
+        <Services />
         <TechStack />
-        <Projects items={projects} />
+        <Projects />
         <Achievements />
         <Testimonials />
         <FAQ />

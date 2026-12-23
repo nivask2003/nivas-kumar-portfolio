@@ -19,19 +19,12 @@ import {
   BLOG_CATEGORIES,
   BLOG_POSTS,
   type BlogCategory,
-  type BlogPost,
   type BlogSection,
 } from "@/data/blog";
-import {
-  SERVICE_PAGES,
-  type ServicePageData,
-  type ServiceSlug,
-} from "@/data/servicePages";
+import { SERVICE_PAGES, type ServiceSlug } from "@/data/servicePages";
 import { SITE_CONFIG } from "@/data/site";
 
 interface BlogSidebarProps {
-  posts?: BlogPost[];
-  services?: ServicePageData[];
   currentSlug?: string;
   activeCategory?: "All" | BlogCategory;
   onSelectCategory?: (category: "All" | BlogCategory) => void;
@@ -40,8 +33,6 @@ interface BlogSidebarProps {
 }
 
 export function BlogSidebar({
-  posts = BLOG_POSTS,
-  services = SERVICE_PAGES,
   currentSlug,
   activeCategory,
   onSelectCategory,
@@ -53,9 +44,8 @@ export function BlogSidebar({
 
   // Hire Me mini-form state
   const defaultServiceLabel =
-    services.find((s) => s.slug === defaultServiceSlug)?.navLabel ??
-    services[0]?.navLabel ??
-    "WordPress Development";
+    SERVICE_PAGES.find((s) => s.slug === defaultServiceSlug)?.navLabel ??
+    SERVICE_PAGES[0].navLabel;
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState(defaultServiceLabel);
@@ -94,13 +84,13 @@ export function BlogSidebar({
   const categoryCounts = useMemo(() => {
     const map = new Map<BlogCategory, number>();
     for (const cat of BLOG_CATEGORIES) {
-      map.set(cat, posts.filter((p) => p.category === cat).length);
+      map.set(cat, BLOG_POSTS.filter((p) => p.category === cat).length);
     }
     return map;
-  }, [posts]);
+  }, []);
 
   const trendingPosts = useMemo(() => {
-    return [...posts]
+    return [...BLOG_POSTS]
       .filter((p) => p.slug !== currentSlug)
       .sort((a, b) => {
         const va = viewCounts[a.slug] ?? 0;
@@ -111,7 +101,7 @@ export function BlogSidebar({
         return b.publishedAt.localeCompare(a.publishedAt);
       })
       .slice(0, 4);
-  }, [posts, currentSlug, viewCounts]);
+  }, [currentSlug, viewCounts]);
 
   const handleHireSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -370,7 +360,7 @@ export function BlogSidebar({
         </div>
 
         <ul className="mt-3.5 space-y-2">
-          {services.map((srv) => (
+          {SERVICE_PAGES.map((srv) => (
             <li key={srv.slug}>
               <Link
                 href={srv.path}
@@ -468,7 +458,7 @@ export function BlogSidebar({
               onChange={(e) => setService(e.target.value)}
               className="min-h-[44px] w-full rounded-lg border border-white/15 bg-brand-input px-3 py-2 text-base text-white focus:border-brand-accent md:text-xs"
             >
-              {services.map((srv) => (
+              {SERVICE_PAGES.map((srv) => (
                 <option key={srv.slug} value={srv.navLabel}>
                   {srv.navLabel}
                 </option>

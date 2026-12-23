@@ -17,12 +17,10 @@ import {
   type BlogCategory,
   type BlogPost,
 } from "@/data/blog";
-import type { ServicePageData } from "@/data/servicePages";
 import { BlogSidebar } from "./BlogSidebar";
 
 interface BlogExplorerProps {
   posts: BlogPost[];
-  services?: ServicePageData[];
 }
 
 type CategoryFilter = "All" | BlogCategory;
@@ -39,7 +37,7 @@ function formatPostDate(isoDate: string): string {
   });
 }
 
-export function BlogExplorer({ posts, services }: BlogExplorerProps) {
+export function BlogExplorer({ posts }: BlogExplorerProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<CategoryFilter>("All");
   const [query, setQuery] = useState("");
@@ -365,8 +363,6 @@ export function BlogExplorer({ posts, services }: BlogExplorerProps) {
         {/* Right 4 Columns: Trending Blogs, Categories, Services & Hire Me Form */}
         <div className="lg:col-span-4">
           <BlogSidebar
-            posts={posts}
-            services={services}
             activeCategory={selectedCategory}
             onSelectCategory={setSelectedCategory}
           />

@@ -117,14 +117,11 @@ function ProjectPreview({ project }: { project: ProjectItem }) {
   );
 }
 
-export function Projects({ items }: { items?: ProjectItem[] }) {
+export function Projects() {
   const [showAll, setShowAll] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const activeProjects = items ?? PROJECTS;
-  const visibleProjects = showAll
-    ? activeProjects
-    : activeProjects.slice(0, 3);
+  const visibleProjects = showAll ? PROJECTS : PROJECTS.slice(0, 3);
 
   // GSAP ScrollTrigger staggered card entrance
   useEffect(() => {
@@ -185,7 +182,7 @@ export function Projects({ items }: { items?: ProjectItem[] }) {
               <span>
                 {showAll
                   ? PROJECTS_HEADER.showLessLabel
-                  : `${PROJECTS_HEADER.viewAllLabel} (${activeProjects.length})`}
+                  : `${PROJECTS_HEADER.viewAllLabel} (${PROJECTS.length})`}
               </span>
               <ArrowRight
                 className={`h-4 w-4 transition-transform duration-200 ${

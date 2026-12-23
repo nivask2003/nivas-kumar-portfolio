@@ -6,19 +6,17 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
 import { ProjectsMobileExplorer } from "@/components/ProjectsMobileExplorer";
-import { PROJECTS_HEADER } from "@/data/projects";
-import { getEffectiveProjects } from "@/lib/cmsStore";
+import { PROJECTS, PROJECTS_HEADER } from "@/data/projects";
 import { buildBreadcrumbNode, createPageMetadata, getAbsoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Website Development Projects | Nivas Kumar",
   description:
-    "Browse WordPress and responsive website case studies built by Nivas Kumar S for travel, EdTech, coaching, and school websites.",
+    "Browse 7 WordPress and responsive website case studies built by Nivas Kumar S for travel, EdTech, coaching, and school websites.",
   path: "/projects",
 });
 
-export default async function ProjectsOverviewPage() {
-  const projects = await getEffectiveProjects();
+export default function ProjectsOverviewPage() {
   const pageUrl = getAbsoluteUrl("/projects");
   const rootUrl = getAbsoluteUrl("/");
 
@@ -41,7 +39,7 @@ export default async function ProjectsOverviewPage() {
         isPartOf: { "@id": `${rootUrl}#website` },
         mainEntity: {
           "@type": "ItemList",
-          itemListElement: projects.map((project, index) => ({
+          itemListElement: PROJECTS.map((project, index) => ({
             "@type": "ListItem",
             position: index + 1,
             name: project.title,
@@ -78,10 +76,10 @@ export default async function ProjectsOverviewPage() {
 
       <section className="bg-brand-section py-10 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <ProjectsMobileExplorer projects={projects} />
+          <ProjectsMobileExplorer projects={PROJECTS} />
 
           <div className="hidden gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
+            {PROJECTS.map((project) => (
               <article
                 key={project.slug}
                 className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-brand-surface p-5 transition-colors hover:border-brand-border-accent"
