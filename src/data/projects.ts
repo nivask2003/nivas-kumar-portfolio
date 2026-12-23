@@ -79,6 +79,7 @@ export const PROJECTS: ProjectItem[] = [
       "Responsive WordPress website for a Madurai travel agency built with Elementor and Fluent Forms for clean package discovery and lead capture.",
     tags: ["WordPress", "Elementor", "Fluent Forms", "Madurai"],
     url: "https://rgholidays.in/",
+    previewImage: "/projects/rgholidays.webp",
     mockupAccent: "#38BDF8",
     mockupLabel: "Madurai Travel Agency Portal",
     clientType: "Travel & Tour Agency (Madurai, Tamil Nadu)",
@@ -95,8 +96,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     resultsTodo:
       "[TODO: Add confirmed booking/enquiry volume or PageSpeed metrics once verified with the client.]",
-    screenshotTodo:
-      "[TODO: Save a live desktop screenshot to /public/projects/rgholidays.webp and set previewImage.]",
+    screenshotTodo: "",
     relatedServiceSlug: "wordpress-development",
   },
   {
@@ -111,6 +111,7 @@ export const PROJECTS: ProjectItem[] = [
       "Responsive WordPress website for an EdTech academy featuring structured diploma course pages and lead capture.",
     tags: ["WordPress", "Elementor", "Course Pages", "Speed"],
     url: "https://brainbreakers.in",
+    previewImage: "/projects/brainbreakers.webp",
     mockupAccent: "#38BDF8",
     mockupLabel: "EdTech Diploma Portal",
     clientType: "EdTech & Diploma Training Academy",
@@ -128,8 +129,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     resultsTodo:
       "[TODO: Add confirmed student enquiry metrics, PageSpeed score, or agency engagement dates.]",
-    screenshotTodo:
-      "[TODO: Save a live desktop screenshot to /public/projects/brainbreakers.webp and set previewImage.]",
+    screenshotTodo: "",
     relatedServiceSlug: "wordpress-development",
   },
   {
