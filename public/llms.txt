@@ -32,6 +32,7 @@
 ## Technical Guides
 
 - [How to Make WordPress Website: Beginner's Guide](https://nivas-kumar-portfolio.vercel.app/blog/create-business-website-with-wordpress): Step-by-step WordPress business website tutorial covering domains, hosting, WordPress.org vs WordPress.com, themes, plugins, SEO fundamentals, and cost estimates.
+- [Small Business Website: 10 Essential Features](https://nivas-kumar-portfolio.vercel.app/blog/small-business-website-features-madurai): Guide to the 10 essential features every small business website in Madurai needs, including mobile-first design, WhatsApp enquiries, local SEO, speed, and security.
 
 ## Optional
 

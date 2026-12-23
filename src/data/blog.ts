@@ -30,6 +30,11 @@ export interface BlogTable {
   note?: string;
 }
 
+export type BlogBodyBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "list"; intro?: string; ordered?: boolean; items: string[] }
+  | { type: "links"; items: BlogInlineLink[] };
+
 export interface BlogSection {
   id: string;
   heading: string;
@@ -37,6 +42,7 @@ export interface BlogSection {
   listIntro?: string;
   bullets?: string[];
   ordered?: boolean;
+  bodyBlocks?: BlogBodyBlock[];
   subsections?: BlogSubsection[];
   table?: BlogTable;
   links?: BlogInlineLink[];
@@ -719,6 +725,851 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           "Creating a business website with WordPress is a practical way to establish a reliable online presence without building every component from scratch. By selecting the right domain, dependable hosting, a clean theme, and only essential plugins, you give your business a solid digital foundation.",
           "Start with core customer-focused pages, verify mobile usability, apply sound on-page SEO fundamentals, and test every form and link before publishing. Once live, keep up with regular updates, helpful content, security monitoring, and speed checks so your WordPress website continues supporting your business growth.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "small-business-website-features-madurai",
+    title: "10 Features Every Small Business Website in Madurai Needs",
+    seoTitle: "Small Business Website: 10 Essential Features",
+    seoDescription:
+      "Discover 10 essential features every small business website in Madurai needs to attract customers, build trust, and grow your business.",
+    focusKeyphrase: "small business website",
+    searchIntent: "Informational",
+    excerpt:
+      "Discover 10 essential features every small business website in Madurai needs—from mobile-first layouts, WhatsApp integration, and local SEO to Google Maps, speed optimization, and security.",
+    category: "WordPress",
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    readTime: "13 min read",
+    featured: false,
+    featuredImage: "/blog/small-business-website-features-madurai.webp",
+    featuredImageAlt: "Small business website design in Madurai",
+    featuredImageTitle: "Small Business Website: 10 Essential Features",
+    accentColor: "#38BDF8",
+    tags: [
+      "small business website",
+      "Small Business Website Design in Madurai",
+      "Local SEO Madurai",
+      "WordPress Business Website",
+      "Web Development Madurai",
+    ],
+    keyTakeaways: [
+      "Design mobile-first with clear homepage messaging, simple navigation, clickable phone numbers, and WhatsApp enquiry integration.",
+      "Combine on-page SEO, accurate Google Maps details, fast loading performance, and genuine customer testimonials to win local trust in Madurai.",
+      "Protect leads and reputation with SSL (HTTPS), regular WordPress backups, clear call-to-action buttons, and routine site maintenance.",
+    ],
+    relatedServiceSlug: "wordpress-development",
+    sections: [
+      {
+        id: "introduction",
+        heading:
+          "Introduction: Why Does Your Small Business Need a Website in Madurai?",
+        paragraphs: [
+          "Today, having an online presence is important for every business, regardless of its size or industry. Customers often search on Google before choosing a product, service, or company. Whether you own a clothing store, restaurant, travel agency, consultancy, or local service business in Madurai, having a professional website can help you reach more potential customers.",
+          "A well-designed small business website allows customers to learn about your company, explore your products and services, check your contact information, and communicate with you easily. It also helps establish credibility and makes your business accessible beyond your physical location.",
+          "For example, if someone searches for a web development company, tailoring service, or travel agency in Madurai, a properly optimized website can help your business appear in relevant search results.",
+          "However, simply creating a website is not enough. Your website should be attractive, mobile-friendly, fast-loading, secure, and easy to navigate.",
+          "In this article, we will explore 10 essential features every small business website in Madurai needs to attract customers, build trust, and grow online.",
+        ],
+      },
+      {
+        id: "mobile-friendly-responsive-design",
+        heading: "1. Mobile-Friendly and Responsive Website Design",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "One of the most important features of a small business website is responsive design. A responsive website automatically adjusts its layout and content according to the visitor’s screen size.",
+          },
+          {
+            type: "paragraph",
+            text: "Many customers access websites through smartphones and tablets. If your website does not display properly on mobile devices, visitors may leave without exploring your products or services.",
+          },
+          {
+            type: "paragraph",
+            text: "A mobile-friendly website provides a consistent browsing experience across desktops, tablets, and smartphones.",
+          },
+          {
+            type: "list",
+            intro: "Important elements of responsive website design:",
+            items: [
+              "Flexible layouts that adjust to different screen sizes.",
+              "Readable fonts and properly spaced content.",
+              "Mobile-friendly navigation menus.",
+              "Buttons that are easy to tap.",
+              "Images that resize without affecting the layout.",
+              "Forms that work properly on smaller screens.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "Example: Imagine a customer searching for a clothing store in Madurai using their smartphone. If your website loads properly and displays product information clearly, they can easily explore your collections and contact your business.",
+          },
+          {
+            type: "paragraph",
+            text: "When planning your small business website design, always test the website on different screen sizes before launching.",
+          },
+        ],
+      },
+      {
+        id: "clear-attractive-homepage",
+        heading: "2. Clear and Attractive Homepage",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "Your homepage is often the first page visitors see when they discover your business online. It should immediately communicate what your business offers and how customers can benefit from your products or services.",
+          },
+          {
+            type: "paragraph",
+            text: "A confusing homepage can make visitors leave without exploring other pages. Therefore, your homepage should have a clean layout, attractive visuals, and clear information.",
+          },
+          {
+            type: "list",
+            intro: "Essential homepage elements include:",
+            items: [
+              "Business name and logo.",
+              "Clear headline explaining your business.",
+              "Short introduction about your company.",
+              "Featured products or services.",
+              "Attractive banner images.",
+              "Customer testimonials.",
+              "Contact information.",
+              "Clear call-to-action buttons.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "For example, a travel agency in Madurai can display its tour packages, popular destinations, customer reviews, and booking enquiry button on the homepage.",
+          },
+          {
+            type: "paragraph",
+            text: "Avoid adding too much information to a single section. Organize your content into meaningful sections so visitors can quickly understand your business.",
+          },
+          {
+            type: "paragraph",
+            text: "A professional business website design should focus on both appearance and usability. The goal is to help visitors find the information they need without confusion.",
+          },
+        ],
+      },
+      {
+        id: "easy-navigation-structure",
+        heading: "3. Easy Navigation and User-Friendly Structure",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "Website navigation helps visitors move between different pages and find the information they are looking for.",
+          },
+          {
+            type: "paragraph",
+            text: "If your website has confusing menus or poorly organized content, visitors may struggle to understand your business. A simple navigation structure improves the overall user experience.",
+          },
+          {
+            type: "list",
+            intro:
+              "For most small businesses, the main navigation menu should include:",
+            items: [
+              "Home",
+              "About Us",
+              "Services or Products",
+              "Blog",
+              "Contact Us",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "Depending on your business type, you can also include additional pages such as Pricing, Gallery, Portfolio, FAQs, and Testimonials.",
+          },
+          {
+            type: "list",
+            intro: "Tips for improving website navigation:",
+            ordered: true,
+            items: [
+              "Keep the main menu simple and organized.",
+              "Use clear and understandable menu labels.",
+              "Make important pages accessible within a few clicks.",
+              "Add a visible contact or enquiry button.",
+              "Use consistent navigation across all pages.",
+              "Include a footer with important website links.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "For example, a digital marketing agency can organize its services into SEO, social media marketing, website development, and content marketing sections.",
+          },
+          {
+            type: "paragraph",
+            text: "A well-structured website makes it easier for potential customers to explore your business and take action.",
+          },
+        ],
+      },
+      {
+        id: "contact-information-whatsapp-integration",
+        heading: "4. Contact Information and WhatsApp Integration",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "Your website should make it easy for visitors to contact your business. Even if you have attractive designs and informative content, customers may leave if they cannot find your contact details.",
+          },
+          {
+            type: "paragraph",
+            text: "For local businesses in Madurai, providing multiple communication options can help generate more enquiries.",
+          },
+          {
+            type: "list",
+            intro: "Important contact features include:",
+            items: [
+              "Business phone number.",
+              "Email address.",
+              "WhatsApp chat button.",
+              "Contact enquiry form.",
+              "Business address.",
+              "Google Maps location.",
+              "Business operating hours.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "WhatsApp integration is particularly useful for small businesses because customers can directly ask questions about products, services, pricing, and availability.",
+          },
+          {
+            type: "paragraph",
+            text: "For example, a local boutique can add a WhatsApp button so customers can enquire about dress collections, sizes, and customization options.",
+          },
+          {
+            type: "list",
+            intro: "Best practices:",
+            items: [
+              "Place your contact information in the website header or footer.",
+              "Add a floating WhatsApp button if appropriate.",
+              "Keep contact forms short and simple.",
+              "Display a confirmation message after successful form submission.",
+              "Make sure your phone number is clickable on mobile devices.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "Providing convenient communication options can turn website visitors into potential customers.",
+          },
+        ],
+      },
+      {
+        id: "search-engine-optimization",
+        heading: "5. Search Engine Optimization (SEO)",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "Search Engine Optimization (SEO) helps your website become more visible in search engines such as Google and Bing.",
+          },
+          {
+            type: "paragraph",
+            text: "When potential customers search for products or services related to your business, SEO can help your website appear in relevant search results.",
+          },
+          {
+            type: "list",
+            intro:
+              "For example, a business offering website development services in Madurai may target keywords such as:",
+            items: [
+              "Website development in Madurai.",
+              "Small business website design in Madurai.",
+              "WordPress developer in Madurai.",
+              "Professional website design services.",
+            ],
+          },
+          {
+            type: "list",
+            intro: "Important SEO elements for your business website:",
+            ordered: true,
+            items: [
+              "Keyword Research: Identify the search terms your potential customers use when looking for your products or services.",
+              "SEO-Friendly Titles: Write descriptive page titles that explain the content of each page.",
+              "Meta Descriptions: Add relevant descriptions to encourage users to visit your website from search results.",
+              "Image Optimization: Compress images and use descriptive file names and alt text.",
+              "SEO-Friendly URLs: Create short and meaningful URLs that describe your page content.",
+              "Quality Content: Publish useful blogs, service descriptions, and informative website content.",
+              "Local SEO: Include relevant location information to help search engines understand the areas your business serves.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "You can also use Google Search Console to monitor your website’s search performance and identify indexing issues.",
+          },
+          {
+            type: "links",
+            items: [
+              {
+                label: "Google Search Central",
+                href: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+                external: true,
+              },
+              {
+                label: "Google Search Console",
+                href: "https://search.google.com/search-console/about",
+                external: true,
+              },
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "Remember that SEO is an ongoing process. Regularly updating your website with useful content and maintaining its technical performance can support long-term organic visibility.",
+          },
+        ],
+      },
+      {
+        id: "google-maps-local-business-info",
+        heading: "6. Google Maps and Local Business Information",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "If your business has a physical location in Madurai, adding Google Maps to your website can help customers find your shop or office easily.",
+          },
+          {
+            type: "paragraph",
+            text: "Customers often look for the business address, directions, and operating hours before visiting a physical location.",
+          },
+          {
+            type: "paragraph",
+            text: "Adding a Google Maps section to your contact page makes this information easier to access.",
+          },
+          {
+            type: "list",
+            intro: "Important local business information to display:",
+            items: [
+              "Complete business address.",
+              "Google Maps location.",
+              "Contact phone number.",
+              "Business opening and closing hours.",
+              "Directions to your location.",
+              "Service areas, if applicable.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "For example, a restaurant in Anna Nagar, Madurai, can embed its Google Maps location so customers can easily find the restaurant and plan their visit.",
+          },
+          {
+            type: "paragraph",
+            text: "You should also consider creating a Google Business Profile. It allows eligible businesses to manage their business information and appear across Google Search and Maps.",
+          },
+          {
+            type: "links",
+            items: [
+              {
+                label: "Google Business Profile",
+                href: "https://www.google.com/business/",
+                external: true,
+              },
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "Keep your business name, address, and phone number consistent across your website and other online business listings.",
+          },
+          {
+            type: "paragraph",
+            text: "This is particularly helpful for businesses targeting customers in specific areas of Madurai.",
+          },
+        ],
+      },
+      {
+        id: "fast-loading-speed-performance",
+        heading: "7. Fast Loading Speed and Website Performance",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "Website loading speed is another important feature of a professional small business website.",
+          },
+          {
+            type: "paragraph",
+            text: "Visitors expect websites to load quickly. If your website takes too long to display its content, some visitors may leave before exploring your services or products.",
+          },
+          {
+            type: "paragraph",
+            text: "A slow website can also create a poor user experience, especially for people browsing through mobile networks.",
+          },
+          {
+            type: "list",
+            intro: "Tips to improve website loading speed:",
+            ordered: true,
+            items: [
+              "Compress images before uploading them.",
+              "Use modern image formats such as WebP or AVIF where supported.",
+              "Choose reliable web hosting.",
+              "Enable browser caching.",
+              "Minimize unnecessary CSS and JavaScript.",
+              "Avoid installing unnecessary WordPress plugins.",
+              "Use a Content Delivery Network (CDN) when appropriate.",
+              "Optimize fonts and other website resources.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "If you are using WordPress, selecting a lightweight theme and properly configured plugins can help improve website performance.",
+          },
+          {
+            type: "paragraph",
+            text: "You can test your website using Google PageSpeed Insights to identify performance issues and receive optimization suggestions.",
+          },
+          {
+            type: "links",
+            items: [
+              {
+                label: "Google PageSpeed Insights",
+                href: "https://pagespeed.web.dev/",
+                external: true,
+              },
+              {
+                label: "Website Speed Optimization Services",
+                href: "/services/speed-optimization",
+              },
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "Remember, website speed optimization is not just about achieving a high performance score. The main objective is to provide visitors with a smooth browsing experience.",
+          },
+        ],
+      },
+      {
+        id: "testimonials-customer-reviews",
+        heading: "8. Testimonials and Customer Reviews",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "Customer trust plays an important role in business growth. When visitors discover your business for the first time, they may want to know whether your products or services are reliable.",
+          },
+          {
+            type: "paragraph",
+            text: "Displaying genuine customer testimonials and reviews can help build confidence among potential customers.",
+          },
+          {
+            type: "paragraph",
+            text: "For example, a travel agency in Madurai can showcase feedback from customers who have booked tour packages. Similarly, a web development company can display testimonials from clients who have used its website development services.",
+          },
+          {
+            type: "list",
+            intro: "Ways to display customer reviews:",
+            items: [
+              "Add a dedicated testimonials section.",
+              "Display genuine Google customer reviews.",
+              "Include customer names or business names with permission.",
+              "Showcase successful projects.",
+              "Add relevant customer photographs with permission.",
+              "Highlight positive feedback about your products or services.",
+            ],
+          },
+          {
+            type: "list",
+            intro: "Best practices:",
+            items: [
+              "Display authentic customer feedback.",
+              "Avoid publishing fake testimonials.",
+              "Keep reviews readable and easy to understand.",
+              "Update testimonials regularly.",
+              "Ask customers for permission before displaying their personal information or photographs.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "Customer testimonials can make your business website more trustworthy and help visitors feel more confident about contacting you.",
+          },
+        ],
+      },
+      {
+        id: "strong-call-to-action-buttons",
+        heading: "9. Strong Call-to-Action (CTA) Buttons",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "A Call-to-Action (CTA) is a button or link that encourages visitors to take a specific action on your website.",
+          },
+          {
+            type: "paragraph",
+            text: "Every business website should have clear CTAs that guide visitors toward the next step.",
+          },
+          {
+            type: "paragraph",
+            text: "For example, if you run a website development business, your homepage can include a “Get a Free Quote” button that takes visitors to your enquiry form.",
+          },
+          {
+            type: "list",
+            intro: "Examples of useful CTA buttons:",
+            items: [
+              "Contact Us",
+              "Get a Free Quote",
+              "Book Now",
+              "WhatsApp Us",
+              "Explore Services",
+              "Request a Consultation",
+              "Shop Now",
+              "Learn More",
+            ],
+          },
+          {
+            type: "list",
+            intro: "Where should you place CTA buttons?",
+            ordered: true,
+            items: [
+              "Homepage hero section.",
+              "Service and product pages.",
+              "About Us page.",
+              "Blog articles.",
+              "Website footer.",
+              "Contact page.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "Make sure CTA buttons use clear language and stand out from the surrounding content.",
+          },
+          {
+            type: "paragraph",
+            text: "Avoid placing too many competing CTA buttons in the same section. Instead, focus on the primary action you want visitors to take.",
+          },
+          {
+            type: "list",
+            intro: "Industry-specific CTA examples:",
+            items: [
+              "A restaurant can use a “View Menu” button.",
+              "A travel agency can use an “Enquire Now” button.",
+              "A clothing store can use a “Shop Collection” button.",
+              "A service provider can use a “Get a Quote” button.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "A well-placed CTA can make it easier for visitors to become customers.",
+          },
+        ],
+      },
+      {
+        id: "website-security-regular-maintenance",
+        heading: "10. Website Security and Regular Maintenance",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "Website security is essential for every business, particularly websites that collect customer information through contact forms, enquiry forms, or online payments.",
+          },
+          {
+            type: "paragraph",
+            text: "A secure website helps protect business information and provides visitors with a safer browsing experience.",
+          },
+          {
+            type: "paragraph",
+            text: "If you are using WordPress, regular maintenance is important to keep your website working properly.",
+          },
+          {
+            type: "list",
+            intro: "Essential website security practices:",
+            items: [
+              "Install an SSL certificate and enable HTTPS.",
+              "Use strong administrator passwords.",
+              "Keep WordPress updated.",
+              "Update themes and plugins regularly.",
+              "Create regular website backups.",
+              "Install reputable security plugins where appropriate.",
+              "Remove unused plugins and themes.",
+              "Monitor suspicious login attempts.",
+              "Use secure hosting services.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "An SSL certificate enables HTTPS connections between the visitor’s browser and your website. You can check whether your website uses HTTPS by looking at the address bar in your browser.",
+          },
+          {
+            type: "list",
+            intro: "Regular website maintenance checklist:",
+            items: [
+              "Check website pages and links.",
+              "Test contact forms.",
+              "Review website loading speed.",
+              "Update business information.",
+              "Check mobile responsiveness.",
+              "Verify backups.",
+              "Monitor website security.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "Website maintenance should be treated as an ongoing responsibility rather than a one-time activity.",
+          },
+        ],
+      },
+      {
+        id: "how-to-create-small-business-website",
+        heading: "How to Create a Website for Your Small Business",
+        paragraphs: [
+          "Now that we have discussed the 10 essential features, let’s understand how to create a website for business.",
+          "Creating a business website does not always require advanced technical knowledge. Platforms such as WordPress allow beginners and business owners to build professional websites with relatively little coding.",
+          "Here are the basic steps to get started.",
+        ],
+        subsections: [
+          {
+            heading: "Step 1: Define Your Website Goals",
+            paragraphs: [
+              "Before creating your website, identify what you want to achieve. Having clear goals will help you decide which pages and features your website needs.",
+            ],
+            listIntro: "Common small business website goals include:",
+            bullets: [
+              "Generate customer enquiries.",
+              "Promote your products and services.",
+              "Sell products online.",
+              "Build brand awareness.",
+              "Display your business portfolio.",
+            ],
+          },
+          {
+            heading: "Step 2: Choose a Domain Name",
+            paragraphs: [
+              "A domain name is your website’s online address.",
+            ],
+            codeSnippet: "yourbusiness.com",
+            listIntro: "Choose a domain name that is:",
+            bullets: [
+              "Easy to remember.",
+              "Relevant to your business.",
+              "Simple to spell.",
+              "Professional and recognizable.",
+            ],
+          },
+          {
+            heading: "Step 3: Select Reliable Web Hosting",
+            paragraphs: [
+              "Web hosting stores your website files and makes them accessible online.",
+              "Compare hosting providers based on performance, support, security, backup options, and pricing. Choose a hosting plan that suits your website requirements and expected traffic.",
+            ],
+          },
+          {
+            heading: "Step 4: Choose a Website Platform",
+            paragraphs: [
+              "Select a suitable platform for building your business website. WordPress is a popular option for business websites because it offers flexibility, themes, and plugins for different requirements.",
+            ],
+            listIntro: "Popular options include:",
+            bullets: [
+              "WordPress",
+              "Shopify",
+              "Wix",
+              "Custom website development",
+            ],
+          },
+          {
+            heading: "Step 5: Select Suitable Business Website Templates",
+            paragraphs: [
+              "Choosing the right design is important for creating a professional online presence. You can start with business website templates or WordPress themes that match your industry.",
+            ],
+            listIntro: "Look for templates that offer:",
+            bullets: [
+              "Responsive layouts.",
+              "Clean and professional designs.",
+              "Easy navigation.",
+              "Customizable sections.",
+              "SEO-friendly structure.",
+              "Good performance.",
+            ],
+            links: [
+              {
+                label: "Official WordPress Theme Directory",
+                href: "https://wordpress.org/themes/",
+                external: true,
+              },
+            ],
+          },
+          {
+            heading: "Step 6: Create Essential Website Pages",
+            paragraphs: [
+              "Depending on your business, you may also need a portfolio, testimonials, pricing, or FAQ page.",
+            ],
+            listIntro: "Most small business websites need the following pages:",
+            bullets: [
+              "Home",
+              "About Us",
+              "Services or Products",
+              "Contact Us",
+              "Blog",
+              "Privacy Policy",
+            ],
+          },
+          {
+            heading: "Step 7: Add Your Business Information",
+            paragraphs: [
+              "Include accurate information about your business. Add your company introduction, products, services, photographs, contact details, address, and operating hours.",
+              "Use professional images and clear descriptions to help customers understand what you offer.",
+            ],
+          },
+          {
+            heading: "Step 8: Optimize Your Website for SEO",
+            paragraphs: [
+              "Before launching your website, optimize important pages for relevant search terms.",
+              "Write descriptive page titles, meta descriptions, headings, image alt text, and SEO-friendly URLs. Set up Google Search Console and submit your sitemap to help Google discover your website.",
+            ],
+          },
+          {
+            heading: "Step 9: Test Your Website",
+            paragraphs: [
+              "Before publishing, test your website across different devices and browsers.",
+            ],
+            listIntro: "Verify these areas before launch:",
+            bullets: [
+              "Mobile responsiveness.",
+              "Website loading speed.",
+              "Navigation menus.",
+              "Contact forms.",
+              "WhatsApp buttons.",
+              "Internal and external links.",
+              "SSL certificate.",
+              "Page content and images.",
+            ],
+          },
+          {
+            heading: "Step 10: Launch and Maintain Your Website",
+            paragraphs: [
+              "Once everything is ready, publish your website and start promoting it. Share your website on social media, business directories, and other relevant online platforms.",
+              "Continue updating your website with fresh content, customer reviews, new products, and business information.",
+            ],
+            links: [
+              {
+                label:
+                  "Read Detailed Guide: How to Create a Business Website with WordPress",
+                href: "/blog/create-business-website-with-wordpress",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "website-design-cost-madurai",
+        heading:
+          "How Much Does Small Business Website Design Cost in Madurai?",
+        paragraphs: [],
+        bodyBlocks: [
+          {
+            type: "paragraph",
+            text: "The cost of small business website design in Madurai depends on the website’s requirements, number of pages, design complexity, and additional features.",
+          },
+          {
+            type: "paragraph",
+            text: "A basic business website generally requires fewer features than an advanced e-commerce website with product management, payment integration, and customer accounts.",
+          },
+          {
+            type: "list",
+            intro:
+              "Here are some factors that influence website development costs:",
+            ordered: true,
+            items: [
+              "Domain and Hosting: You need a domain name and hosting plan to publish your website.",
+              "Website Design: Custom layouts, branding, animations, and additional design requirements can affect the cost.",
+              "Website Development: WordPress development, custom coding, and third-party integrations have different development requirements.",
+              "Additional Features: WhatsApp integration, enquiry forms, booking systems, payment gateways, and product catalogues may increase the overall cost.",
+              "Website Maintenance: Regular updates, backups, security monitoring, and performance optimization may involve ongoing expenses.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "Before choosing a website development service, clearly define your requirements and compare what is included in the quotation.",
+          },
+          {
+            type: "paragraph",
+            text: "If you are planning to build a WordPress website for your business, you can explore my WordPress Development Services.",
+          },
+          {
+            type: "links",
+            items: [
+              {
+                label: "Explore WordPress Development Services",
+                href: "/services/wordpress-development",
+                variant: "primary",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "frequently-asked-questions",
+        heading: "Frequently Asked Questions (FAQs)",
+        paragraphs: [
+          "Answers to common questions from small business owners in Madurai planning a website:",
+        ],
+        subsections: [
+          {
+            heading: "1. Why does a small business need a website?",
+            paragraphs: [
+              "A small business needs a website to establish an online presence, showcase products and services, attract potential customers, provide business information, and generate enquiries.",
+            ],
+          },
+          {
+            heading:
+              "2. How much does it cost to create a small business website in Madurai?",
+            paragraphs: [
+              "The cost depends on the number of pages, design requirements, features, hosting, and development approach. A basic business website generally costs less than a customized e-commerce website.",
+            ],
+          },
+          {
+            heading:
+              "3. Which platform is best for small business website design?",
+            paragraphs: [
+              "WordPress is a popular choice for small businesses because it offers customizable themes, plugins, and flexible website management. Shopify is another option for businesses that primarily focus on online selling.",
+            ],
+          },
+          {
+            heading: "4. Can I create a business website without coding?",
+            paragraphs: [
+              "Yes. Platforms such as WordPress, Wix, and Shopify allow users to create websites without writing extensive code. However, professional customization may require technical knowledge.",
+            ],
+          },
+          {
+            heading: "5. How long does it take to build a business website?",
+            paragraphs: [
+              "A basic business website may take a few days to a few weeks, depending on the number of pages, design complexity, content availability, and required features.",
+            ],
+          },
+          {
+            heading:
+              "6. Are free business website templates good for beginners?",
+            paragraphs: [
+              "Yes. Free business website templates can be a good starting point for beginners and small businesses. However, check their responsiveness, customization options, performance, and update history before selecting one.",
+            ],
+          },
+          {
+            heading:
+              "7. How can I attract local customers through my business website?",
+            paragraphs: [
+              "You can attract local customers by implementing local SEO, publishing location-specific content, creating a Google Business Profile, displaying customer reviews, and providing accurate business contact information.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "conclusion",
+        heading:
+          "Conclusion: Build a Professional Website to Grow Your Small Business",
+        paragraphs: [
+          "A professional website is an important investment for small businesses that want to establish their online presence and reach more customers.",
+          "Whether you run a clothing store, restaurant, travel agency, consultancy, or service-based business in Madurai, your website should provide a good user experience and make it easy for customers to connect with you.",
+          "From responsive design and SEO to website speed, customer reviews, WhatsApp integration, and security, these 10 features can help create a reliable and effective business website.",
+          "You do not need to build a complicated website from the beginning. Start with the essential pages and features, understand your customers’ needs, and improve your website as your business grows.",
+        ],
+        links: [
+          {
+            label: "Explore WordPress Development Services",
+            href: "/services/wordpress-development",
+            variant: "primary",
+          },
+          {
+            label: "Request a Project Consultation",
+            href: "/contact",
+            variant: "secondary",
+          },
         ],
       },
     ],

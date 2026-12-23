@@ -252,11 +252,108 @@ export default async function BlogArticlePage({
                     {section.heading}
                   </h2>
 
-                  <div className="mt-4 space-y-4 text-sm leading-relaxed text-brand-text-secondary sm:text-base">
-                    {section.paragraphs.map((paragraph, idx) => (
-                      <p key={`${section.id}-p-${idx}`}>{paragraph}</p>
-                    ))}
-                  </div>
+                  {section.paragraphs.length > 0 && (
+                    <div className="mt-4 space-y-4 text-sm leading-relaxed text-brand-text-secondary sm:text-base">
+                      {section.paragraphs.map((paragraph, idx) => (
+                        <p key={`${section.id}-p-${idx}`}>{paragraph}</p>
+                      ))}
+                    </div>
+                  )}
+
+                  {section.bodyBlocks && section.bodyBlocks.length > 0 && (
+                    <div className="mt-4 space-y-4">
+                      {section.bodyBlocks.map((block, bIdx) => {
+                        if (block.type === "paragraph") {
+                          return (
+                            <p
+                              key={`${section.id}-bb-${bIdx}`}
+                              className="text-sm leading-relaxed text-brand-text-secondary sm:text-base"
+                            >
+                              {block.text}
+                            </p>
+                          );
+                        }
+                        if (block.type === "list") {
+                          return (
+                            <div
+                              key={`${section.id}-bb-${bIdx}`}
+                              className="border-t border-white/10 pt-4"
+                            >
+                              {block.intro && (
+                                <p className="text-sm font-semibold text-white">
+                                  {block.intro}
+                                </p>
+                              )}
+                              {block.ordered ? (
+                                <ol className="mt-3 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-brand-muted marker:font-mono marker:font-semibold marker:text-brand-accent">
+                                  {block.items.map((item, iIdx) => (
+                                    <li key={`${section.id}-bb-${bIdx}-ol-${iIdx}`}>
+                                      {item}
+                                    </li>
+                                  ))}
+                                </ol>
+                              ) : (
+                                <ul className="mt-3 space-y-2.5">
+                                  {block.items.map((item, iIdx) => (
+                                    <li
+                                      key={`${section.id}-bb-${bIdx}-ul-${iIdx}`}
+                                      className="flex items-start gap-2.5 text-sm leading-relaxed text-brand-muted"
+                                    >
+                                      <span
+                                        aria-hidden="true"
+                                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent"
+                                      />
+                                      <span>{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
+                          );
+                        }
+                        return (
+                          <div
+                            key={`${section.id}-bb-${bIdx}`}
+                            className="flex flex-wrap items-center gap-3 pt-1"
+                          >
+                            {block.items.map((item) =>
+                              item.external ? (
+                                <a
+                                  key={item.href}
+                                  href={item.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-brand-accent hover:underline"
+                                >
+                                  <span>{item.label}</span>
+                                  <ExternalLink
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </a>
+                              ) : (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  className={
+                                    item.variant === "primary"
+                                      ? "inline-flex min-h-[46px] items-center gap-2 rounded-md bg-brand-accent-btn px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-orange-glow transition-colors hover:bg-brand-accent-hover"
+                                      : "inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-brand-accent hover:underline"
+                                  }
+                                >
+                                  <span>{item.label}</span>
+                                  <ArrowRight
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                </Link>
+                              )
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {section.listIntro && (
                     <p className="mt-5 text-sm font-semibold text-white">
