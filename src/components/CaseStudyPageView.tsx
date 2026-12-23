@@ -238,17 +238,56 @@ export function CaseStudyPageView({ project }: CaseStudyPageViewProps) {
             </div>
 
             <div className="corner-cut-card rounded-2xl border border-brand-border-accent bg-brand-surface p-6">
-              <h2 className="font-display text-xl font-bold text-white">
-                Delivered Outcome &amp; Results
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-accent">
+                Deployment Summary
+              </p>
+              <h2 className="mt-1.5 font-display text-xl font-bold text-white">
+                Live Build &amp; Highlights
               </h2>
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-brand-text-secondary">
+              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-brand-text-secondary">
                 {project.results.map((result) => (
-                  <li key={result}>{result}</li>
+                  <li key={result} className="flex items-start gap-2.5">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent"
+                      aria-hidden="true"
+                    />
+                    <span>{result}</span>
+                  </li>
                 ))}
               </ul>
-              <p className="mt-4 rounded-lg border border-white/10 bg-brand-bg/70 p-3 font-mono text-xs leading-relaxed text-amber-300">
-                {project.resultsTodo}
-              </p>
+              <dl className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-brand-muted">Sector</dt>
+                  <dd className="font-semibold text-white">{project.category}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-brand-muted">Live Domain</dt>
+                  <dd>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono font-semibold text-brand-accent hover:underline"
+                    >
+                      <span>{project.domain}</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </dd>
+                </div>
+                {relatedService && (
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-brand-muted">Primary Service</dt>
+                    <dd>
+                      <Link
+                        href={relatedService.path}
+                        className="font-semibold text-white transition-colors hover:text-brand-accent"
+                      >
+                        {relatedService.navLabel}
+                      </Link>
+                    </dd>
+                  </div>
+                )}
+              </dl>
             </div>
           </div>
         </div>
