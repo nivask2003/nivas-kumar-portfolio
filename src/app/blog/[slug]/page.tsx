@@ -10,11 +10,12 @@ import {
   Clock,
   ListChecks,
 } from "lucide-react";
+import { BlogSidebar } from "@/components/BlogSidebar";
+import { BlogViewCounter } from "@/components/BlogViewCounter";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
 import { BLOG_POSTS, getBlogPostBySlug } from "@/data/blog";
-import { getServiceBySlug } from "@/data/servicePages";
 import { SITE_CONFIG } from "@/data/site";
 import {
   buildBreadcrumbNode,
@@ -55,6 +56,8 @@ export async function generateMetadata({
     title: post.seoTitle,
     description: post.seoDescription,
     path: `/blog/${post.slug}`,
+    image: post.featuredImage,
+    imageAlt: post.featuredImageAlt,
     type: "article",
   });
 }
@@ -72,7 +75,6 @@ export default async function BlogArticlePage({
   const pagePath = `/blog/${post.slug}`;
   const pageUrl = getAbsoluteUrl(pagePath);
   const rootUrl = getAbsoluteUrl("/");
-  const relatedService = getServiceBySlug(post.relatedServiceSlug);
   const relatedPosts = BLOG_POSTS.filter(
     (item) => item.slug !== post.slug
   ).slice(0, 3);
@@ -93,6 +95,7 @@ export default async function BlogArticlePage({
         "@id": `${pageUrl}#article`,
         headline: post.title,
         description: post.seoDescription,
+        image: getAbsoluteUrl(post.featuredImage),
         url: pageUrl,
         mainEntityOfPage: pageUrl,
         datePublished: post.publishedAt,
@@ -112,7 +115,7 @@ export default async function BlogArticlePage({
 
       {/* Article Hero Header */}
       <section className="hero-grid-pattern border-b border-white/10 bg-brand-bg py-10 md:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { name: "Home", path: "/" },
@@ -129,15 +132,22 @@ export default async function BlogArticlePage({
               {post.category}
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-brand-muted">
-              <Calendar className="h-3.5 w-3.5 text-brand-accent" aria-hidden="true" />
+              <Calendar
+                className="h-3.5 w-3.5 text-brand-accent"
+                aria-hidden="true"
+              />
               <time dateTime={post.publishedAt}>
                 {formatReadableDate(post.publishedAt)}
               </time>
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-brand-muted">
-              <Clock className="h-3.5 w-3.5 text-brand-accent" aria-hidden="true" />
+              <Clock
+                className="h-3.5 w-3.5 text-brand-accent"
+                aria-hidden="true"
+              />
               <span>{post.readTime}</span>
             </span>
+            <BlogViewCounter slug={post.slug} />
           </div>
 
           <h1 className="mt-4 max-w-4xl font-display text-2xl font-extrabold leading-[1.15] tracking-tight text-white md:text-5xl">
@@ -177,11 +187,23 @@ export default async function BlogArticlePage({
         </div>
       </section>
 
-      {/* Main Article Body + Sticky Sidebar */}
+      {/* Main Article Body + Rich Blog Sidebar */}
       <section className="border-b border-white/5 bg-brand-section py-10 md:py-16">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Article Column */}
           <article className="min-w-0 space-y-8 lg:col-span-8">
+            {/* Featured Article Image */}
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-brand-surface shadow-card-dark">
+              <Image
+                src={post.featuredImage}
+                alt={post.featuredImageAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 820px"
+                className="object-cover"
+              />
+            </div>
+
             {/* Key Takeaways Highlight Box */}
             <div className="corner-cut-card rounded-2xl border border-brand-border-accent bg-brand-surface p-5 shadow-card-dark sm:p-6">
               <div className="flex items-center gap-2">
@@ -274,69 +296,20 @@ export default async function BlogArticlePage({
             </div>
           </article>
 
-          {/* Sticky Sidebar: TOC & Related Service */}
-          <aside className="space-y-6 lg:col-span-4">
-            <div className="lg:sticky lg:top-24 lg:space-y-6">
-              {/* Table of Contents */}
-              <nav
-                aria-label="Article table of contents"
-                className="rounded-2xl border border-white/10 bg-brand-surface p-5 shadow-card-dark"
-              >
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-accent">
-                  On This Page
-                </p>
-                <ul className="mt-3.5 space-y-2">
-                  {post.sections.map((section) => (
-                    <li key={section.id}>
-                      <a
-                        href={`#${section.id}`}
-                        className="block rounded-lg px-2.5 py-2 text-xs font-medium text-brand-text-secondary transition-colors hover:bg-brand-bg hover:text-brand-accent"
-                      >
-                        {section.heading}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-
-              {/* Related Service Card */}
-              {relatedService && (
-                <div className="corner-cut-card rounded-2xl border border-brand-border-accent bg-brand-surface p-5 shadow-card-dark">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-accent">
-                    Related Service
-                  </p>
-                  <h2 className="mt-1.5 font-display text-lg font-bold text-white">
-                    {relatedService.navLabel}
-                  </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-brand-muted">
-                    {relatedService.heroSummary}
-                  </p>
-                  <div className="mt-4 flex flex-col gap-2.5">
-                    <Link
-                      href={relatedService.path}
-                      className="inline-flex min-h-[44px] items-center justify-between rounded-lg border border-white/15 bg-brand-bg px-4 py-2.5 text-xs font-bold text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
-                    >
-                      <span>Explore {relatedService.navLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                    <Link
-                      href="/contact"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-brand-accent-btn px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-orange-glow transition-colors hover:bg-brand-accent-hover"
-                    >
-                      <span>Hire Nivas Kumar</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-          </aside>
+          {/* Right 4 Columns: TOC, Trending Blogs, Categories, Services, Hire Me Form */}
+          <div className="lg:col-span-4">
+            <BlogSidebar
+              currentSlug={post.slug}
+              defaultServiceSlug={post.relatedServiceSlug}
+              sections={post.sections}
+            />
+          </div>
         </div>
       </section>
 
       {/* Related Articles */}
       <section className="bg-brand-section-alt py-12 md:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 className="font-display text-2xl font-extrabold text-white">
               More Technical Guides
@@ -354,38 +327,54 @@ export default async function BlogArticlePage({
             {relatedPosts.map((related) => (
               <article
                 key={related.slug}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-brand-surface p-5 transition-colors hover:border-brand-border-accent"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-brand-surface transition-colors hover:border-brand-border-accent"
               >
                 <div>
-                  <span
-                    className="inline-block rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-black"
-                    style={{ backgroundColor: related.accentColor }}
+                  <Link
+                    href={`/blog/${related.slug}`}
+                    className="relative block aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-brand-bg"
                   >
-                    {related.category}
-                  </span>
-                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-white">
-                    <Link
-                      href={`/blog/${related.slug}`}
-                      className="transition-colors hover:text-brand-accent"
+                    <Image
+                      src={related.featuredImage}
+                      alt={related.featuredImageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 380px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </Link>
+                  <div className="p-5 pb-0">
+                    <span
+                      className="inline-block rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-black"
+                      style={{ backgroundColor: related.accentColor }}
                     >
-                      {related.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-brand-muted">
-                    {related.excerpt}
-                  </p>
+                      {related.category}
+                    </span>
+                    <h3 className="mt-3 font-display text-lg font-bold leading-snug text-white">
+                      <Link
+                        href={`/blog/${related.slug}`}
+                        className="transition-colors hover:text-brand-accent"
+                      >
+                        {related.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-brand-muted">
+                      {related.excerpt}
+                    </p>
+                  </div>
                 </div>
-                <Link
-                  href={`/blog/${related.slug}`}
-                  aria-label={`Read related guide: ${related.title}`}
-                  className="mt-4 inline-flex min-h-[40px] items-center gap-1 text-xs font-bold text-brand-accent hover:underline"
-                >
-                  <span>
-                    Read Guide
-                    <span className="sr-only"> — {related.title}</span>
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
+                <div className="p-5 pt-4">
+                  <Link
+                    href={`/blog/${related.slug}`}
+                    aria-label={`Read related guide: ${related.title}`}
+                    className="inline-flex min-h-[40px] items-center gap-1 text-xs font-bold text-brand-accent hover:underline"
+                  >
+                    <span>
+                      Read Guide
+                      <span className="sr-only"> — {related.title}</span>
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
               </article>
             ))}
           </div>

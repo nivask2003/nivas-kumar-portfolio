@@ -29,6 +29,8 @@ export interface BlogPost {
   updatedAt: string;
   readTime: string;
   featured?: boolean;
+  featuredImage: string;
+  featuredImageAlt: string;
   accentColor: string;
   tags: string[];
   keyTakeaways: string[];
@@ -58,6 +60,9 @@ export const BLOG_POSTS: BlogPost[] = [
     updatedAt: "2026-12-18",
     readTime: "6 min read",
     featured: true,
+    featuredImage: "/blog/wordpress-core-web-vitals-checklist-elementor.webp",
+    featuredImageAlt:
+      "WordPress Core Web Vitals Checklist for Elementor Pro Sites editorial cover illustration",
     accentColor: "#FF6B1A",
     tags: ["WordPress", "Elementor Pro", "Core Web Vitals", "LCP"],
     keyTakeaways: [
@@ -121,6 +126,9 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-12-04",
     updatedAt: "2026-12-16",
     readTime: "6 min read",
+    featuredImage: "/blog/technical-seo-checklist-business-websites-india.webp",
+    featuredImageAlt:
+      "On-Page and Technical SEO Essentials Before Launching a Business Website cover illustration",
     accentColor: "#34D399",
     tags: ["Technical SEO", "Schema.org", "Canonical URLs", "Search Console"],
     keyTakeaways: [
@@ -173,6 +181,9 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-11-26",
     updatedAt: "2026-12-12",
     readTime: "5 min read",
+    featuredImage: "/blog/woocommerce-checkout-optimization-indian-stores.webp",
+    featuredImageAlt:
+      "WooCommerce Product and Checkout Setup Best Practices cover illustration",
     accentColor: "#38BDF8",
     tags: ["WooCommerce", "WordPress", "eCommerce", "Checkout UX"],
     keyTakeaways: [
@@ -217,6 +228,9 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-11-18",
     updatedAt: "2026-12-09",
     readTime: "5 min read",
+    featuredImage: "/blog/elementor-pro-responsive-layout-mistakes-to-avoid.webp",
+    featuredImageAlt:
+      "5 Responsive Design Mistakes in Elementor Pro editorial cover illustration",
     accentColor: "#FBBF24",
     tags: ["Elementor Pro", "Responsive UI", "Mobile UX", "CSS"],
     keyTakeaways: [
@@ -256,6 +270,9 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-11-08",
     updatedAt: "2026-12-21",
     readTime: "5 min read",
+    featuredImage: "/blog/ga4-gtm-meta-pixel-tracking-setup-wordpress.webp",
+    featuredImageAlt:
+      "Clean GA4, Google Tag Manager and Meta Pixel Setup cover illustration",
     accentColor: "#A78BFA",
     tags: ["GA4", "GTM", "Meta Pixel", "WordPress"],
     keyTakeaways: [

@@ -65,7 +65,7 @@ export default function BlogIndexPage() {
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-brand-accent/15 blur-[120px]"
         />
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
             items={[
               { name: "Home", path: "/" },
@@ -94,7 +94,7 @@ export default function BlogIndexPage() {
 
       {/* Interactive Filter, Featured Spotlight & Grid */}
       <section className="bg-brand-section py-10 md:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <BlogExplorer posts={BLOG_POSTS} />
 
           {/* Bottom Consultation Banner */}
