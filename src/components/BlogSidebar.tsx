@@ -241,48 +241,55 @@ export function BlogSidebar({
           </span>
         </div>
 
-        <ul className="mt-4 space-y-3.5">
-          {trendingPosts.map((post, index) => {
-            const count = viewCounts[post.slug];
-            return (
-              <li key={post.slug}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="group flex items-start gap-3 rounded-xl border border-white/5 bg-brand-bg/70 p-2.5 transition-colors hover:border-brand-border-accent"
-                >
-                  <div className="relative aspect-[16/10] w-20 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-brand-bg">
-                    <Image
-                      src={post.featuredImage}
-                      alt={post.featuredImageAlt}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-                      <span className="font-bold text-brand-accent">
-                        0{index + 1} · {post.category}
-                      </span>
+        {trendingPosts.length === 0 ? (
+          <p className="mt-3 rounded-xl border border-white/10 bg-brand-bg/70 p-3.5 text-xs leading-relaxed text-brand-muted">
+            Upcoming articles on WordPress, Core Web Vitals, WooCommerce, and SEO will appear here once published.
+          </p>
+        ) : (
+          <ul className="mt-4 space-y-3.5">
+            {trendingPosts.map((post, index) => {
+              const count = viewCounts[post.slug];
+              return (
+                <li key={post.slug}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="group flex items-start gap-3 rounded-xl border border-white/5 bg-brand-bg/70 p-2.5 transition-colors hover:border-brand-border-accent"
+                  >
+                    <div className="relative aspect-[16/10] w-20 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-brand-bg">
+                      <Image
+                        src={post.featuredImage}
+                        alt={post.featuredImageAlt}
+                        title={post.featuredImageTitle}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
                     </div>
-                    <p className="mt-1 line-clamp-2 text-xs font-bold leading-snug text-white transition-colors group-hover:text-brand-accent">
-                      {post.title}
-                    </p>
-                    <div className="mt-1 flex items-center gap-2 font-mono text-[10px] text-brand-muted">
-                      <span>{post.readTime}</span>
-                      {viewsConfigured && typeof count === "number" && (
-                        <span className="inline-flex items-center gap-1 text-brand-text-secondary">
-                          <Eye className="h-3 w-3 text-brand-accent" aria-hidden="true" />
-                          <span>{count.toLocaleString("en-IN")}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                        <span className="font-bold text-brand-accent">
+                          0{index + 1} · {post.category}
                         </span>
-                      )}
+                      </div>
+                      <p className="mt-1 line-clamp-2 text-xs font-bold leading-snug text-white transition-colors group-hover:text-brand-accent">
+                        {post.title}
+                      </p>
+                      <div className="mt-1 flex items-center gap-2 font-mono text-[10px] text-brand-muted">
+                        <span>{post.readTime}</span>
+                        {viewsConfigured && typeof count === "number" && (
+                          <span className="inline-flex items-center gap-1 text-brand-text-secondary">
+                            <Eye className="h-3 w-3 text-brand-accent" aria-hidden="true" />
+                            <span>{count.toLocaleString("en-IN")}</span>
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
 
       {/* 2. Categories */}

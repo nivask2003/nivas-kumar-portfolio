@@ -31,11 +31,7 @@
 
 ## Technical Guides
 
-- [WordPress Core Web Vitals Checklist for Elementor Pro Sites](https://nivas-kumar-portfolio.vercel.app/blog/wordpress-core-web-vitals-checklist-elementor): Optimizing above-the-fold LCP, DOM depth, and third-party scripts in Elementor Pro.
-- [On-Page & Technical SEO Essentials Before Launching a Business Website](https://nivas-kumar-portfolio.vercel.app/blog/technical-seo-checklist-business-websites-india): Headings, canonicals, sitemaps, JSON-LD, and llms.txt launch checklist.
-- [WooCommerce Product & Checkout Setup Best Practices](https://nivas-kumar-portfolio.vercel.app/blog/woocommerce-checkout-optimization-indian-stores): Lightweight catalogs, dynamic cache exclusions, and checkout UX.
-- [5 Responsive Design Mistakes in Elementor Pro](https://nivas-kumar-portfolio.vercel.app/blog/elementor-pro-responsive-layout-mistakes-to-avoid): Eliminating horizontal overflow and undersized mobile touch targets.
-- [Clean GA4, Google Tag Manager & Meta Pixel Setup](https://nivas-kumar-portfolio.vercel.app/blog/ga4-gtm-meta-pixel-tracking-setup-wordpress): Consolidating conversion tracking cleanly with CSP compliance.
+- [How to Make WordPress Website: Beginner's Guide](https://nivas-kumar-portfolio.vercel.app/blog/create-business-website-with-wordpress): Step-by-step WordPress business website tutorial covering domains, hosting, WordPress.org vs WordPress.com, themes, plugins, SEO fundamentals, and cost estimates.
 
 ## Optional
 

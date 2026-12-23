@@ -79,7 +79,10 @@ export default function BlogIndexPage() {
               <span>Technical Blog &amp; Playbooks</span>
             </span>
             <span className="rounded-full border border-white/10 bg-brand-surface/70 px-3 py-1.5 font-mono text-[11px] text-brand-text-secondary">
-              {BLOG_POSTS.length} Guides · {BLOG_CATEGORIES.length} Topics
+              {BLOG_POSTS.length > 0
+                ? `${BLOG_POSTS.length} Guides · `
+                : ""}
+              {BLOG_CATEGORIES.length} Core Topics
             </span>
           </div>
 

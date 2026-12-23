@@ -8,6 +8,7 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  ExternalLink,
   ListChecks,
 } from "lucide-react";
 import { BlogSidebar } from "@/components/BlogSidebar";
@@ -193,16 +194,24 @@ export default async function BlogArticlePage({
           {/* Article Column */}
           <article className="min-w-0 space-y-8 lg:col-span-8">
             {/* Featured Article Image */}
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-brand-surface shadow-card-dark">
-              <Image
-                src={post.featuredImage}
-                alt={post.featuredImageAlt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 820px"
-                className="object-cover"
-              />
-            </div>
+            <figure className="overflow-hidden rounded-2xl border border-white/10 bg-brand-surface shadow-card-dark">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-brand-bg">
+                <Image
+                  src={post.featuredImage}
+                  alt={post.featuredImageAlt}
+                  title={post.featuredImageTitle}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 820px"
+                  className="object-cover"
+                />
+              </div>
+              {post.featuredImageCaption && (
+                <figcaption className="border-t border-white/10 bg-brand-bg/70 px-4 py-2.5 text-center text-xs text-brand-muted">
+                  {post.featuredImageCaption}
+                </figcaption>
+              )}
+            </figure>
 
             {/* Key Takeaways Highlight Box */}
             <div className="corner-cut-card rounded-2xl border border-brand-border-accent bg-brand-surface p-5 shadow-card-dark sm:p-6">
@@ -244,26 +253,216 @@ export default async function BlogArticlePage({
                   </h2>
 
                   <div className="mt-4 space-y-4 text-sm leading-relaxed text-brand-text-secondary sm:text-base">
-                    {section.paragraphs.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
+                    {section.paragraphs.map((paragraph, idx) => (
+                      <p key={`${section.id}-p-${idx}`}>{paragraph}</p>
                     ))}
                   </div>
 
+                  {section.listIntro && (
+                    <p className="mt-5 text-sm font-semibold text-white">
+                      {section.listIntro}
+                    </p>
+                  )}
+
                   {section.bullets && section.bullets.length > 0 && (
-                    <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-4">
-                      {section.bullets.map((bullet) => (
-                        <li
-                          key={bullet}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-brand-muted"
+                    section.ordered ? (
+                      <ol className="mt-3 list-decimal space-y-2.5 border-t border-white/10 pl-5 pt-4 text-sm leading-relaxed text-brand-muted marker:font-mono marker:font-semibold marker:text-brand-accent">
+                        {section.bullets.map((bullet, idx) => (
+                          <li key={`${section.id}-ol-${idx}`}>{bullet}</li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <ul className="mt-3 space-y-2.5 border-t border-white/10 pt-4">
+                        {section.bullets.map((bullet, idx) => (
+                          <li
+                            key={`${section.id}-ul-${idx}`}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-brand-muted"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )
+                  )}
+
+                  {section.table && (
+                    <div className="mt-5 overflow-hidden rounded-xl border border-white/10 bg-brand-bg">
+                      <div className="overflow-x-auto">
+                        <table className="w-full border-collapse text-left text-sm">
+                          <thead>
+                            <tr className="border-b border-white/10 bg-white/[0.04]">
+                              {section.table.headers.map((header) => (
+                                <th
+                                  key={header}
+                                  scope="col"
+                                  className="px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-brand-accent"
+                                >
+                                  {header}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-white/10">
+                            {section.table.rows.map((row, rIdx) => (
+                              <tr key={`${section.id}-row-${rIdx}`}>
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={`${section.id}-cell-${rIdx}-${cIdx}`}
+                                    className={`px-4 py-3 ${
+                                      cIdx === 0
+                                        ? "font-medium text-white"
+                                        : "font-mono text-brand-text-secondary"
+                                    }`}
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      {section.table.note && (
+                        <p className="border-t border-white/10 bg-brand-surface/50 px-4 py-3 text-xs leading-relaxed text-brand-muted">
+                          {section.table.note}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {section.subsections && section.subsections.length > 0 && (
+                    <div className="mt-6 space-y-6 border-t border-white/10 pt-6">
+                      {section.subsections.map((sub, subIdx) => (
+                        <div
+                          key={`${section.id}-sub-${subIdx}`}
+                          className="rounded-xl border border-white/5 bg-brand-bg/50 p-4 sm:p-5"
                         >
-                          <span
-                            aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent"
-                          />
-                          <span>{bullet}</span>
-                        </li>
+                          <h3 className="font-display text-lg font-bold text-white sm:text-xl">
+                            {sub.heading}
+                          </h3>
+                          <div className="mt-3 space-y-3 text-sm leading-relaxed text-brand-text-secondary sm:text-base">
+                            {sub.paragraphs.map((p, pIdx) => (
+                              <p key={`${section.id}-sub-${subIdx}-p-${pIdx}`}>
+                                {p}
+                              </p>
+                            ))}
+                          </div>
+                          {sub.listIntro && (
+                            <p className="mt-4 text-sm font-semibold text-white">
+                              {sub.listIntro}
+                            </p>
+                          )}
+                          {sub.bullets && sub.bullets.length > 0 && (
+                            sub.ordered ? (
+                              <ol className="mt-2.5 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-brand-muted marker:font-mono marker:font-semibold marker:text-brand-accent">
+                                {sub.bullets.map((b, bIdx) => (
+                                  <li
+                                    key={`${section.id}-sub-${subIdx}-ol-${bIdx}`}
+                                  >
+                                    {b}
+                                  </li>
+                                ))}
+                              </ol>
+                            ) : (
+                              <ul className="mt-2.5 space-y-2">
+                                {sub.bullets.map((b, bIdx) => (
+                                  <li
+                                    key={`${section.id}-sub-${subIdx}-ul-${bIdx}`}
+                                    className="flex items-start gap-2.5 text-sm leading-relaxed text-brand-muted"
+                                  >
+                                    <span
+                                      aria-hidden="true"
+                                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent"
+                                    />
+                                    <span>{b}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )
+                          )}
+                          {sub.codeSnippet && (
+                            <p className="mt-3 inline-block rounded-md border border-white/10 bg-[#0B0C10] px-3 py-1.5 font-mono text-xs text-brand-accent">
+                              <code>{sub.codeSnippet}</code>
+                            </p>
+                          )}
+                          {sub.links && sub.links.length > 0 && (
+                            <div className="mt-4 flex flex-wrap gap-3">
+                              {sub.links.map((item) =>
+                                item.external ? (
+                                  <a
+                                    key={item.href}
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-brand-accent hover:underline"
+                                  >
+                                    <span>{item.label}</span>
+                                    <ExternalLink
+                                      className="h-3.5 w-3.5"
+                                      aria-hidden="true"
+                                    />
+                                  </a>
+                                ) : (
+                                  <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-brand-accent hover:underline"
+                                  >
+                                    <span>{item.label}</span>
+                                    <ArrowRight
+                                      className="h-3.5 w-3.5"
+                                      aria-hidden="true"
+                                    />
+                                  </Link>
+                                )
+                              )}
+                            </div>
+                          )}
+                        </div>
                       ))}
-                    </ul>
+                    </div>
+                  )}
+
+                  {section.links && section.links.length > 0 && (
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                      {section.links.map((item) =>
+                        item.external ? (
+                          <a
+                            key={item.href}
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-white/20 bg-brand-bg px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
+                          >
+                            <span>{item.label}</span>
+                            <ExternalLink
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={
+                              item.variant === "primary"
+                                ? "inline-flex min-h-[46px] items-center gap-2 rounded-md bg-brand-accent-btn px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-orange-glow transition-colors hover:bg-brand-accent-hover"
+                                : "inline-flex min-h-[46px] items-center gap-2 rounded-md border border-white/20 bg-brand-bg px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
+                            }
+                          >
+                            <span>{item.label}</span>
+                            <ArrowRight
+                              className="h-4 w-4"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        )
+                      )}
+                    </div>
                   )}
 
                   {section.codeTip && (
@@ -308,78 +507,81 @@ export default async function BlogArticlePage({
       </section>
 
       {/* Related Articles */}
-      <section className="bg-brand-section-alt py-12 md:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-display text-2xl font-extrabold text-white">
-              More Technical Guides
-            </h2>
-            <Link
-              href="/blog"
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-accent hover:underline"
-            >
-              <span>Browse All Articles</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {relatedPosts.map((related) => (
-              <article
-                key={related.slug}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-brand-surface transition-colors hover:border-brand-border-accent"
+      {relatedPosts.length > 0 && (
+        <section className="bg-brand-section-alt py-12 md:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="font-display text-2xl font-extrabold text-white">
+                More Technical Guides
+              </h2>
+              <Link
+                href="/blog"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-accent hover:underline"
               >
-                <div>
-                  <Link
-                    href={`/blog/${related.slug}`}
-                    className="relative block aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-brand-bg"
-                  >
-                    <Image
-                      src={related.featuredImage}
-                      alt={related.featuredImageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 380px"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </Link>
-                  <div className="p-5 pb-0">
-                    <span
-                      className="inline-block rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-black"
-                      style={{ backgroundColor: related.accentColor }}
+                <span>Browse All Articles</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
+              {relatedPosts.map((related) => (
+                <article
+                  key={related.slug}
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-brand-surface transition-colors hover:border-brand-border-accent"
+                >
+                  <div>
+                    <Link
+                      href={`/blog/${related.slug}`}
+                      className="relative block aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-brand-bg"
                     >
-                      {related.category}
-                    </span>
-                    <h3 className="mt-3 font-display text-lg font-bold leading-snug text-white">
-                      <Link
-                        href={`/blog/${related.slug}`}
-                        className="transition-colors hover:text-brand-accent"
+                      <Image
+                        src={related.featuredImage}
+                        alt={related.featuredImageAlt}
+                        title={related.featuredImageTitle}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 380px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </Link>
+                    <div className="p-5 pb-0">
+                      <span
+                        className="inline-block rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-black"
+                        style={{ backgroundColor: related.accentColor }}
                       >
-                        {related.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-brand-muted">
-                      {related.excerpt}
-                    </p>
+                        {related.category}
+                      </span>
+                      <h3 className="mt-3 font-display text-lg font-bold leading-snug text-white">
+                        <Link
+                          href={`/blog/${related.slug}`}
+                          className="transition-colors hover:text-brand-accent"
+                        >
+                          {related.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-brand-muted">
+                        {related.excerpt}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <div className="p-5 pt-4">
-                  <Link
-                    href={`/blog/${related.slug}`}
-                    aria-label={`Read related guide: ${related.title}`}
-                    className="inline-flex min-h-[40px] items-center gap-1 text-xs font-bold text-brand-accent hover:underline"
-                  >
-                    <span>
-                      Read Guide
-                      <span className="sr-only"> — {related.title}</span>
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+                  <div className="p-5 pt-4">
+                    <Link
+                      href={`/blog/${related.slug}`}
+                      aria-label={`Read related guide: ${related.title}`}
+                      className="inline-flex min-h-[40px] items-center gap-1 text-xs font-bold text-brand-accent hover:underline"
+                    >
+                      <span>
+                        Read Guide
+                        <span className="sr-only"> — {related.title}</span>
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </PageShell>
   );
 }

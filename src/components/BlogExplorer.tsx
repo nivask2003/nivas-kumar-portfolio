@@ -170,7 +170,37 @@ export function BlogExplorer({ posts }: BlogExplorerProps) {
       <div className="grid items-start gap-8 lg:grid-cols-12">
         {/* Left 8 Columns: Spotlight + Article Grid */}
         <div className="min-w-0 space-y-8 lg:col-span-8">
-          {filteredPosts.length === 0 ? (
+          {posts.length === 0 ? (
+            <div className="corner-cut-card rounded-2xl border border-brand-border-accent bg-brand-surface px-6 py-14 text-center shadow-card-dark sm:px-10">
+              <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-brand-border-accent bg-brand-accent/10 text-brand-accent">
+                <BookOpen className="h-7 w-7" aria-hidden="true" />
+              </div>
+              <p className="mt-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent">
+                Editorial Space
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">
+                Articles Coming Soon
+              </h2>
+              <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-brand-muted sm:text-base">
+                New hands-on guides covering WordPress, Elementor Pro, WooCommerce stores, Core Web Vitals optimization, and technical SEO will be published here soon.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/projects"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-brand-accent-btn px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-orange-glow transition-colors hover:bg-brand-accent-hover"
+                >
+                  <span>Browse Live Projects</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-white/20 bg-brand-bg px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:border-brand-accent hover:text-brand-accent"
+                >
+                  <span>Explore Services</span>
+                </Link>
+              </div>
+            </div>
+          ) : filteredPosts.length === 0 ? (
             <div className="rounded-2xl border border-white/10 bg-brand-surface px-6 py-12 text-center">
               <BookOpen
                 className="mx-auto h-8 w-8 text-brand-accent"
@@ -205,6 +235,7 @@ export function BlogExplorer({ posts }: BlogExplorerProps) {
                     <Image
                       src={spotlightPost.featuredImage}
                       alt={spotlightPost.featuredImageAlt}
+                      title={spotlightPost.featuredImageTitle}
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 800px"
@@ -283,6 +314,7 @@ export function BlogExplorer({ posts }: BlogExplorerProps) {
                           <Image
                             src={post.featuredImage}
                             alt={post.featuredImageAlt}
+                            title={post.featuredImageTitle}
                             fill
                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
