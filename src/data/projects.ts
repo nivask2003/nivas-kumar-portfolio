@@ -144,6 +144,7 @@ export const PROJECTS: ProjectItem[] = [
       "Responsive WordPress website for a competitive exam coaching academy optimized for clarity and conversions.",
     tags: ["WordPress", "Elementor", "Responsive", "On-Page SEO"],
     url: "https://yugaviacademy.com",
+    previewImage: "/projects/yugaviacademy.webp",
     mockupAccent: "#34D399",
     mockupLabel: "Competitive Exam Coaching",
     clientType: "Competitive Exam Coaching Institute",
@@ -160,8 +161,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     resultsTodo:
       "[TODO: Add confirmed search visibility gains or enquiry outcomes once verified.]",
-    screenshotTodo:
-      "[TODO: Save a live desktop screenshot to /public/projects/yugaviacademy.webp and set previewImage.]",
+    screenshotTodo: "",
     relatedServiceSlug: "seo",
   },
   {
@@ -176,6 +176,7 @@ export const PROJECTS: ProjectItem[] = [
       "Mannai Narayanasamy Matric Hr. Sec. School website built with HTML, CSS, JavaScript, and Bootstrap 3 for accessible parent and student communication.",
     tags: ["HTML", "CSS", "JavaScript", "Bootstrap 3"],
     url: "https://mannainarayanasamymatrichrsecschool.com",
+    previewImage: "/projects/mannainarayanasamymatrichrsecschool.webp",
     mockupAccent: "#FBBF24",
     mockupLabel: "Matric Hr. Sec. School",
     clientType: "Matriculation Higher Secondary School",
@@ -192,8 +193,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     resultsTodo:
       "[TODO: Add confirmed parent/admissions feedback or engagement metrics.]",
-    screenshotTodo:
-      "[TODO: Save a live desktop screenshot to /public/projects/mannainarayanasamymatrichrsecschool.webp and set previewImage.]",
+    screenshotTodo: "",
     relatedServiceSlug: "responsive-web-design",
   },
   {
@@ -208,6 +208,7 @@ export const PROJECTS: ProjectItem[] = [
       "Bhaarath Vidhya Bhavan Matriculation Higher Secondary School website built with HTML, CSS, JavaScript, and Bootstrap 5.",
     tags: ["HTML", "CSS", "JavaScript", "Bootstrap 5"],
     url: "https://bhaarathvidhyabhavan.com",
+    previewImage: "/projects/bhaarathvidhyabhavan.webp",
     mockupAccent: "#A78BFA",
     mockupLabel: "Matriculation Hr. Sec. School",
     clientType: "Matriculation Higher Secondary School",
@@ -224,8 +225,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     resultsTodo:
       "[TODO: Add confirmed Core Web Vitals / PageSpeed metrics once measured and approved to publish.]",
-    screenshotTodo:
-      "[TODO: Save a live desktop screenshot to /public/projects/bhaarathvidhyabhavan.webp and set previewImage.]",
+    screenshotTodo: "",
     relatedServiceSlug: "responsive-web-design",
   },
   {
@@ -240,6 +240,7 @@ export const PROJECTS: ProjectItem[] = [
       "Responsive website for Railway Higher Secondary School, Madurai built with HTML, CSS, JavaScript, and Bootstrap 5.",
     tags: ["HTML", "CSS", "JavaScript", "Bootstrap 5"],
     url: "https://railwayschoolmadurai.ac.in",
+    previewImage: "/projects/railwayschoolmadurai.webp",
     mockupAccent: "#FB7185",
     mockupLabel: "Railway Hr. Sec. School, Madurai",
     clientType: "Higher Secondary School (Madurai, Tamil Nadu)",
@@ -256,8 +257,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     resultsTodo:
       "[TODO: Add exact analytics or PageSpeed outcomes once verified with the school.]",
-    screenshotTodo:
-      "[TODO: Save a live desktop screenshot to /public/projects/railwayschoolmadurai.webp and set previewImage.]",
+    screenshotTodo: "",
     relatedServiceSlug: "responsive-web-design",
   },
 ];
