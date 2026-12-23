@@ -5,7 +5,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
 import { ServicesMobileExplorer } from "@/components/ServicesMobileExplorer";
-import { SERVICE_PAGES, SERVICES_OVERVIEW_PAGE } from "@/data/servicePages";
+import { SERVICES_OVERVIEW_PAGE } from "@/data/servicePages";
+import { getEffectiveServicePages } from "@/lib/cmsStore";
 import { buildBreadcrumbNode, createPageMetadata, getAbsoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
@@ -14,7 +15,8 @@ export const metadata: Metadata = createPageMetadata({
   path: "/services",
 });
 
-export default function ServicesOverviewPage() {
+export default async function ServicesOverviewPage() {
+  const servicePages = await getEffectiveServicePages();
   const pageUrl = getAbsoluteUrl("/services");
   const rootUrl = getAbsoluteUrl("/");
 
@@ -38,7 +40,7 @@ export default function ServicesOverviewPage() {
         isPartOf: { "@id": `${rootUrl}#website` },
         mainEntity: {
           "@type": "ItemList",
-          itemListElement: SERVICE_PAGES.map((service, index) => ({
+          itemListElement: servicePages.map((service, index) => ({
             "@type": "ListItem",
             position: index + 1,
             name: service.navLabel,
@@ -75,10 +77,10 @@ export default function ServicesOverviewPage() {
 
       <section className="bg-brand-section py-10 md:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <ServicesMobileExplorer services={SERVICE_PAGES} />
+          <ServicesMobileExplorer services={servicePages} />
 
           <div className="hidden gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
-            {SERVICE_PAGES.map((service) => (
+            {servicePages.map((service) => (
               <article
                 key={service.slug}
                 className="corner-cut-card flex flex-col justify-between rounded-2xl border border-white/10 bg-brand-surface p-6 transition-colors hover:border-brand-border-accent"

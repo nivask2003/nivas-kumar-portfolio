@@ -5,7 +5,11 @@ import { BlogExplorer } from "@/components/BlogExplorer";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageShell } from "@/components/PageShell";
-import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blog";
+import { BLOG_CATEGORIES } from "@/data/blog";
+import {
+  getEffectiveBlogPosts,
+  getEffectiveServicePages,
+} from "@/lib/cmsStore";
 import {
   buildBreadcrumbNode,
   createPageMetadata,
@@ -19,7 +23,11 @@ export const metadata: Metadata = createPageMetadata({
   path: "/blog",
 });
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage() {
+  const [posts, servicePages] = await Promise.all([
+    getEffectiveBlogPosts(),
+    getEffectiveServicePages(),
+  ]);
   const pageUrl = getAbsoluteUrl("/blog");
   const rootUrl = getAbsoluteUrl("/");
 
@@ -44,7 +52,7 @@ export default function BlogIndexPage() {
         isPartOf: { "@id": `${rootUrl}#website` },
         mainEntity: {
           "@type": "ItemList",
-          itemListElement: BLOG_POSTS.map((post, index) => ({
+          itemListElement: posts.map((post, index) => ({
             "@type": "ListItem",
             position: index + 1,
             name: post.title,
@@ -79,7 +87,7 @@ export default function BlogIndexPage() {
               <span>Technical Blog &amp; Playbooks</span>
             </span>
             <span className="rounded-full border border-white/10 bg-brand-surface/70 px-3 py-1.5 font-mono text-[11px] text-brand-text-secondary">
-              {BLOG_POSTS.length} Guides · {BLOG_CATEGORIES.length} Topics
+              {posts.length} Guides · {BLOG_CATEGORIES.length} Topics
             </span>
           </div>
 
@@ -95,7 +103,7 @@ export default function BlogIndexPage() {
       {/* Interactive Filter, Featured Spotlight & Grid */}
       <section className="bg-brand-section py-10 md:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <BlogExplorer posts={BLOG_POSTS} />
+          <BlogExplorer posts={posts} services={servicePages} />
 
           {/* Bottom Consultation Banner */}
           <div className="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-white/10 bg-brand-surface p-6 shadow-card-dark md:p-8">

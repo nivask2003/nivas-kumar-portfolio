@@ -29,9 +29,10 @@ const SERVICE_ICONS: Record<ServiceItem["icon"], typeof Globe> = {
   analytics: BarChart3,
 };
 
-export function Services() {
+export function Services({ items }: { items?: ServiceItem[] }) {
   const gridRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const activeServices = items ?? SERVICES;
 
   // GSAP ScrollTrigger staggered card reveal
   useEffect(() => {
@@ -84,7 +85,7 @@ export function Services() {
           ref={gridRef}
           className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {SERVICES.map((service) => {
+          {activeServices.map((service) => {
             const Icon = SERVICE_ICONS[service.icon];
             return (
               <motion.article

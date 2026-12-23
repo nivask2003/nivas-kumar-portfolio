@@ -19,14 +19,14 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, type ProjectItem } from "@/data/projects";
 import { HERO_CONTENT, SITE_CONFIG, SOCIAL_LINKS } from "@/data/site";
 import { gsap } from "@/lib/animations";
 import { InstallAppBanner } from "./InstallAppBanner";
 import { MagneticButton } from "./MagneticButton";
 import { SocialIcons } from "./SocialIcons";
 
-export function Hero() {
+export function Hero({ projects }: { projects?: ProjectItem[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const leftColumnRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -78,7 +78,7 @@ export function Hero() {
   const whatsappHref =
     SOCIAL_LINKS.find((item) => item.name === "WhatsApp")?.href ??
     "https://wa.me/918098988198";
-  const featuredProjects = PROJECTS.slice(0, 4);
+  const featuredProjects = (projects ?? PROJECTS).slice(0, 4);
 
   return (
     <section

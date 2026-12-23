@@ -5,16 +5,33 @@ import {
   createServicePageMetadata,
   getServiceBySlug,
 } from "@/data/servicePages";
+import {
+  getEffectiveProjects,
+  getEffectiveServicePageBySlug,
+} from "@/lib/cmsStore";
+import { createPageMetadata } from "@/lib/seo";
 
 const SLUG = "wordpress-development" as const;
 
-export const metadata: Metadata = createServicePageMetadata(SLUG);
+export async function generateMetadata(): Promise<Metadata> {
+  const service = await getEffectiveServicePageBySlug(SLUG);
+  if (!service) return createServicePageMetadata(SLUG);
+  return createPageMetadata({
+    title: service.seoTitle,
+    description: service.metaDescription,
+    path: service.path,
+  });
+}
 
-export default function WordPressDevelopmentPage() {
-  const service = getServiceBySlug(SLUG)!;
+export default async function WordPressDevelopmentPage() {
+  const [cmsService, allProjects] = await Promise.all([
+    getEffectiveServicePageBySlug(SLUG),
+    getEffectiveProjects(),
+  ]);
+  const service = cmsService ?? getServiceBySlug(SLUG)!;
   return (
     <PageShell>
-      <ServicePageView service={service} />
+      <ServicePageView service={service} allProjects={allProjects} />
     </PageShell>
   );
 }

@@ -1,4 +1,4 @@
-import { getBlogPostBySlug } from "@/data/blog";
+import { getEffectiveBlogPostBySlug } from "./cmsStore";
 
 export interface BlogViewsResult {
   configured: boolean;
@@ -84,7 +84,7 @@ export async function getAllBlogViewCounts(): Promise<BlogViewsResult> {
 export async function incrementBlogViewCount(
   slug: string
 ): Promise<SingleBlogViewResult> {
-  if (!getBlogPostBySlug(slug)) {
+  if (!(await getEffectiveBlogPostBySlug(slug))) {
     return {
       ok: false,
       configured: false,
