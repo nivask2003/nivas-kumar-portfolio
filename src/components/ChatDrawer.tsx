@@ -13,7 +13,9 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   AlertCircle,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
+  Clock,
   ExternalLink,
   Globe,
   Loader2,
@@ -22,7 +24,10 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import type { ProjectCardPayload } from "@/data/knowledge";
+import type {
+  BlogCardPayload,
+  ProjectCardPayload,
+} from "@/data/knowledge";
 import { CHAT_LIMITS } from "@/lib/chatConfig";
 
 interface ChatMessage {
@@ -30,6 +35,7 @@ interface ChatMessage {
   role: "user" | "model";
   text: string;
   projects?: ProjectCardPayload[];
+  blogs?: BlogCardPayload[];
   leadSaved?: {
     name: string;
     contact: string;
@@ -46,13 +52,14 @@ interface ChatDrawerProps {
 const SUGGESTED_QUESTIONS = [
   "What services do you offer?",
   "Show me your projects",
+  "Show me your blog guides",
   "I need a website",
 ] as const;
 
 const WELCOME_MESSAGE: ChatMessage = {
   id: "welcome",
   role: "model",
-  text: "Hi! I'm Nivas AI — Nivas Kumar's portfolio assistant. Ask me about his WordPress, WooCommerce, or front-end services, browse live projects, or start a project enquiry (English, Tamil, or Tanglish).",
+  text: "Hi! I'm Nivas AI — Nivas Kumar's portfolio assistant. Ask me about his WordPress, WooCommerce, or front-end services, browse live projects or blog guides, or start a project enquiry (English, Tamil, or Tanglish).",
 };
 
 /** Renders simple inline **bold** and *italic* segments safely without HTML injection. */
@@ -146,6 +153,60 @@ function ProjectChatCard({ project }: { project: ProjectCardPayload }) {
           <span>Live Site</span>
           <ExternalLink className="h-3 w-3" aria-hidden="true" />
         </a>
+      </div>
+    </article>
+  );
+}
+
+function BlogChatCard({
+  post,
+  onNavigate,
+}: {
+  post: BlogCardPayload;
+  onNavigate: () => void;
+}) {
+  return (
+    <article className="overflow-hidden rounded-xl border border-white/10 bg-brand-bg/90 p-3">
+      <div className="relative mb-2.5 aspect-[16/9] w-full overflow-hidden rounded-lg border border-white/10">
+        <Image
+          src={post.featuredImage}
+          alt={post.featuredImageAlt}
+          fill
+          sizes="340px"
+          className="object-cover"
+        />
+      </div>
+
+      <div className="flex items-center justify-between gap-2">
+        <span
+          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase text-black"
+          style={{ backgroundColor: post.accentColor }}
+        >
+          <BookOpen className="h-2.5 w-2.5" aria-hidden="true" />
+          <span>{post.category}</span>
+        </span>
+        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-brand-muted">
+          <Clock className="h-2.5 w-2.5 text-brand-accent" aria-hidden="true" />
+          <span>{post.readTime}</span>
+        </span>
+      </div>
+
+      <h3 className="mt-2 font-display text-sm font-bold leading-snug text-white">
+        {post.title}
+      </h3>
+      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-brand-muted">
+        {post.excerpt}
+      </p>
+
+      <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/10 pt-2">
+        <Link
+          href={post.path}
+          onClick={onNavigate}
+          className="inline-flex items-center gap-1 rounded border border-brand-border-accent bg-brand-accent/10 px-2.5 py-1 text-[11px] font-semibold text-brand-accent transition-colors hover:bg-brand-accent-btn hover:text-white"
+        >
+          <span>Read Guide</span>
+          <ArrowRight className="h-3 w-3" aria-hidden="true" />
+        </Link>
       </div>
     </article>
   );
@@ -273,6 +334,7 @@ export function ChatDrawer({ onClose }: ChatDrawerProps) {
               type: string;
               delta?: string;
               projects?: ProjectCardPayload[];
+              blogs?: BlogCardPayload[];
               lead?: { name: string; contact: string; service: string };
               error?: string;
             };
@@ -290,6 +352,14 @@ export function ChatDrawer({ onClose }: ChatDrawerProps) {
                 prev.map((m) =>
                   m.id === assistantMsgId
                     ? { ...m, projects: event.projects }
+                    : m
+                )
+              );
+            } else if (event.type === "blogs" && event.blogs) {
+              setMessages((prev) =>
+                prev.map((m) =>
+                  m.id === assistantMsgId
+                    ? { ...m, blogs: event.blogs }
                     : m
                 )
               );
@@ -356,6 +426,7 @@ export function ChatDrawer({ onClose }: ChatDrawerProps) {
           m.id === assistantMsgId &&
           !m.text.trim() &&
           !m.projects?.length &&
+          !m.blogs?.length &&
           !m.leadSaved
             ? {
                 ...m,
@@ -485,6 +556,19 @@ export function ChatDrawer({ onClose }: ChatDrawerProps) {
               <div className="mt-2.5 w-full space-y-2.5">
                 {msg.projects.map((project) => (
                   <ProjectChatCard key={project.slug} project={project} />
+                ))}
+              </div>
+            )}
+
+            {/* Tool-rendered Blog Guide Cards */}
+            {msg.blogs && msg.blogs.length > 0 && (
+              <div className="mt-2.5 w-full space-y-2.5">
+                {msg.blogs.map((post) => (
+                  <BlogChatCard
+                    key={post.slug}
+                    post={post}
+                    onNavigate={onClose}
+                  />
                 ))}
               </div>
             )}

@@ -8,6 +8,7 @@ import {
 } from "@google/genai";
 import {
   buildSystemInstruction,
+  getFilteredBlogPosts,
   getFilteredProjects,
 } from "@/data/knowledge";
 import { SITE_CONFIG } from "@/data/site";
@@ -45,6 +46,22 @@ const CHAT_TOOLS: FunctionDeclaration[] = [
         },
       },
       required: ["category"],
+    },
+  },
+  {
+    name: "showBlogPosts",
+    description:
+      "Retrieve Nivas Kumar's published blog articles and guides filtered by topic (e.g. 'all', 'wordpress', 'small business', 'madurai', 'seo', 'speed', 'woocommerce').",
+    parameters: {
+      type: Type.OBJECT,
+      properties: {
+        topic: {
+          type: Type.STRING,
+          description:
+            "Topic keyword or category such as 'all', 'wordpress', 'small business', 'madurai', 'seo', 'speed', or 'woocommerce'.",
+        },
+      },
+      required: ["topic"],
     },
   },
   {
@@ -272,6 +289,31 @@ export async function POST(request: Request) {
                       tags: p.tags,
                       caseStudyPath: p.caseStudyPath,
                       url: p.url,
+                    })),
+                  },
+                },
+              });
+            } else if (call.name === "showBlogPosts") {
+              const topic =
+                typeof call.args?.topic === "string" ? call.args.topic : "all";
+              const blogs = getFilteredBlogPosts(topic);
+
+              controller.enqueue(encodeEvent({ type: "blogs", blogs }));
+
+              toolResponseParts.push({
+                functionResponse: {
+                  ...(call.id ? { id: call.id } : {}),
+                  name: "showBlogPosts",
+                  response: {
+                    ok: true,
+                    count: blogs.length,
+                    blogs: blogs.map((b) => ({
+                      title: b.title,
+                      path: b.path,
+                      category: b.category,
+                      readTime: b.readTime,
+                      publishedAt: b.publishedAt,
+                      tags: b.tags,
                     })),
                   },
                 },
