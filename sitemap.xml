@@ -4,92 +4,107 @@
 
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>1.0000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/about</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/services</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/projects</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://nivas-kumar-portfolio.vercel.app/blog</loc>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/contact</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/Nivas_Kumar_ATS_Resume_Updated.pdf</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/projects/shreetourschennai</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/projects/rgholidays</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/projects/brainbreakers</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/projects/yugaviacademy</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/services/wordpress-development</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/services/responsive-web-design</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/services/woocommerce-development</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/services/speed-optimization</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/services/seo</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.8000</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/projects/mannainarayanasamymatrichrsecschool</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/projects/bhaarathvidhyabhavan</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
   <url>
        <loc>https://nivas-kumar-portfolio.vercel.app/projects/railwayschoolmadurai</loc>
-       <lastmod>2026-12-18T05:46:23+00:00</lastmod>
+       <lastmod>2026-12-23T09:42:56+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://nivas-kumar-portfolio.vercel.app/blog/create-business-website-with-wordpress</loc>
+       <lastmod>2026-12-23T00:00:00+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+  <url>
+       <loc>https://nivas-kumar-portfolio.vercel.app/blog/small-business-website-features-madurai</loc>
+       <lastmod>2026-12-23T00:00:00+00:00</lastmod>
        <priority>0.6400</priority>
   </url>
 </urlset>
