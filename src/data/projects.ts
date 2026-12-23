@@ -46,6 +46,7 @@ export const PROJECTS: ProjectItem[] = [
       "Responsive WordPress website for a Chennai pilgrimage tours agency with clear tour packages and inquiry flows.",
     tags: ["WordPress", "Elementor", "Responsive", "SEO"],
     url: "https://shreetourschennai.com",
+    previewImage: "/projects/shreetourschennai.webp",
     mockupAccent: "#FF6B1A",
     mockupLabel: "Pilgrimage Tours & Packages",
     clientType: "Pilgrimage & Tours Travel Agency (Chennai, Tamil Nadu)",
@@ -63,8 +64,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     resultsTodo:
       "[TODO: Add verified client enquiry count or PageSpeed before/after metrics once confirmed with client/agency.]",
-    screenshotTodo:
-      "[TODO: Save a live desktop screenshot to /public/projects/shreetourschennai.webp and set previewImage.]",
+    screenshotTodo: "",
     relatedServiceSlug: "wordpress-development",
   },
   {
