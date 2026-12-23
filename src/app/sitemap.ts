@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BLOG_POSTS } from "@/data/blog";
 import { PROJECTS } from "@/data/projects";
 import { SERVICE_PAGES } from "@/data/servicePages";
 import { getAbsoluteUrl } from "@/lib/seo";
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: getAbsoluteUrl("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: getAbsoluteUrl("/services"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: getAbsoluteUrl("/projects"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: getAbsoluteUrl("/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: getAbsoluteUrl("/contact"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
   ];
 
@@ -30,5 +32,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...projectRoutes];
+  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: getAbsoluteUrl(`/blog/${post.slug}`),
+    lastModified: new Date(post.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...blogRoutes];
 }

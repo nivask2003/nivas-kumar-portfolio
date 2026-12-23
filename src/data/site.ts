@@ -56,6 +56,7 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: "About", href: "/about", id: "about" },
   { label: "Services", href: "/services", id: "services" },
   { label: "Projects", href: "/projects", id: "projects" },
+  { label: "Blog", href: "/blog", id: "blog" },
   { label: "Skills", href: "/#skills", id: "skills" },
   { label: "FAQs", href: "/#faq", id: "faq" },
   { label: "Contact", href: "/contact", id: "contact" },

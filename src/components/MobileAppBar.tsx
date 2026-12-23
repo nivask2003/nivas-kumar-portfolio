@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronLeft, Moon, Sun } from "lucide-react";
+import { BLOG_POSTS } from "@/data/blog";
 import { PROJECTS } from "@/data/projects";
 import { SERVICE_PAGES } from "@/data/servicePages";
 import { SITE_CONFIG } from "@/data/site";
@@ -40,6 +41,18 @@ function resolveHeaderMeta(pathname: string): {
       backLabel: "Projects",
     };
   }
+  if (pathname === "/blog") {
+    return { title: "Blog", backHref: null, backLabel: "" };
+  }
+  if (pathname.startsWith("/blog/")) {
+    const slug = pathname.replace("/blog/", "").split("/")[0];
+    const found = BLOG_POSTS.find((b) => b.slug === slug);
+    return {
+      title: found ? found.title : "Article",
+      backHref: "/blog",
+      backLabel: "Blog",
+    };
+  }
   if (pathname === "/about") {
     return { title: "About Me", backHref: null, backLabel: "" };
   }
@@ -58,11 +71,11 @@ export function MobileAppBar() {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-brand-bg/95 pt-[env(safe-area-inset-top)] backdrop-blur-lg md:hidden">
       <div className="mx-auto flex h-14 max-w-md items-center justify-between gap-2 px-3">
         {/* Left: Brand or Native Back Navigation */}
-        <div className="flex min-w-0 items-center">
+        <div className="flex shrink-0 items-center">
           {meta.backHref ? (
             <Link
               href={meta.backHref}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2 text-xs font-semibold text-brand-accent transition-transform active:scale-95"
+              className="inline-flex min-h-[44px] items-center gap-1 whitespace-nowrap rounded-lg px-2 text-xs font-semibold text-brand-accent transition-transform active:scale-95"
               aria-label={`Back to ${meta.backLabel}`}
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -86,7 +99,7 @@ export function MobileAppBar() {
         </div>
 
         {/* Center: Compact Screen Title */}
-        <p className="truncate font-display text-sm font-bold tracking-wide text-white">
+        <p className="min-w-0 flex-1 truncate px-1 text-center font-display text-sm font-bold tracking-wide text-white">
           {meta.title}
         </p>
 
